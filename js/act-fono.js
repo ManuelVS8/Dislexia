@@ -68,7 +68,7 @@
       for (let k = 1; k <= max; k++) ops.push({ html: `<span class="palmas">${'👏'.repeat(k)}</span><b class="num">${k}</b>`, ok: k === s, label: k + ' sílabas' });
       return {
         enunciado: '¿Cuántas sílabas tiene?', estimulo: { emoji: H.dib(w), oir: w }, voz: w, opciones: ops, opcClase: 'numeros',
-        palabra: w, clave: w, trasFallo: L.silabas(w).join(', '), trasAcierto: L.silabas(w).join('... ')
+        palabra: w, clave: w, trasFallo: L.silabas(w).join(', '), trasAcierto: L.silabas(w).join(', ')
       };
     }
   });

@@ -104,7 +104,7 @@
     const verDesc = !!app.modoEsp;
     cont.innerHTML = `<div class="barra-tit"><button class="btn-icono" data-a="atras" aria-label="Volver">←</button><span style="flex:1"></span>
       <button class="btn ${verDesc ? 'primario' : ''}" data-a="info" aria-pressed="${verDesc}">${verDesc ? 'Ocultar explicaciones' : 'Ver explicaciones'}</button></div>
-      <div class="cab-bloque"><span class="glifo" aria-hidden="true">${b.glifo}</span><div><h1>${U.esc(b.nombre)}</h1><p>${U.esc(b.sub)}</p></div></div>
+      <div class="cab-bloque"><span class="pa-ico grande">${M.icono(b)}</span><div><h1>${U.esc(b.nombre)}</h1><p>${U.esc(b.sub)}</p></div></div>
       <div class="actividades">${M.deBloque(b.id).filter(a => !a.oculta).map(a => `
         <button class="actividad ${a.especialista ? 'esp' : ''}" data-act="${a.id}">${U.emo(a.emoji)}<b>${U.esc(a.nombre)}</b>
         <span>${p && p.plan.favoritas.includes(a.id) ? '<span class="fav">En su sesión</span>' : ''}${a.pantalla ? '' : `<span class="nivel-ins">Nivel ${A.nivel(a.id)}</span>`}</span>

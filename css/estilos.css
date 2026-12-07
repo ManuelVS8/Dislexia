@@ -33,7 +33,6 @@ h1:focus, h2:focus { outline: none; }
 :focus-visible { outline: 3px solid var(--marcador-2); outline-offset: 2px; }
 .emo { font-family: var(--emo); font-style: normal; line-height: 1; }
 [hidden] { display: none !important; }
-.subrayar { background: var(--subrayado); padding: 0 .08em; }
 
 /* ---------- Cabecera ---------- */
 .cabecera { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; padding: 10px 20px; background: var(--tinta); color: #fff; }
@@ -100,7 +99,6 @@ body.con-splash { overflow: hidden; }
 .bloque { border: 1.5px solid var(--linea); border-radius: 22px; background: var(--hoja); padding: 22px 20px 18px; text-align: left; min-height: 196px; display: flex; flex-direction: column; color: var(--tinta); position: relative; }
 .bloque:hover { border-color: var(--tinta); }
 .bloque .glifo { font-size: 2.9rem; font-weight: 800; letter-spacing: -.02em; line-height: 1; padding-bottom: 22px; white-space: nowrap; }
-.bloque .glifo span { background: var(--subrayado); padding: 0 .06em; }
 .bloque b { font-size: 1.08rem; font-weight: 700; line-height: 1.25; }
 .bloque small { color: var(--suave); font-size: .86rem; margin-top: 2px; }
 .mi-sesion { display: flex; align-items: center; gap: 18px; width: 100%; border: 0; border-radius: 22px; padding: 20px 24px; margin: 0 0 22px; background: var(--tinta); color: #fff; text-align: left; }
@@ -125,8 +123,9 @@ body.con-splash { overflow: hidden; }
 .barra-tit { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
 .barra-tit h1 { margin: 0; flex: 1; }
 .cab-bloque { display: flex; align-items: flex-end; gap: 22px; margin: 4px 0 24px; flex-wrap: wrap; }
-.cab-bloque .glifo { font-size: 4.4rem; font-weight: 800; line-height: .95; letter-spacing: -.02em; }
-.cab-bloque .glifo span { background: var(--subrayado); padding: 0 .06em; }
+.cab-bloque { align-items: center; }
+.pa-ico.grande { width: 64px; height: 64px; border-radius: 16px; margin: 0; background: var(--hoja); border: 1.5px solid var(--linea); }
+.pa-ico.grande .ico-linea { width: 30px; height: 30px; }
 .cab-bloque h1 { margin: 0; font-size: 2rem; }
 .cab-bloque p { margin: 4px 0 0; color: var(--suave); }
 .actividades { display: flex; flex-direction: column; background: var(--hoja); border: 1.5px solid var(--linea); border-radius: 22px; overflow: hidden; }
@@ -301,7 +300,7 @@ body.con-splash { overflow: hidden; }
 .final h2 { font-size: 2rem; font-weight: 800; }
 .final-datos { color: var(--suave); }
 .final-botones { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; }
-.consejo { display: inline-block; background: var(--subrayado); padding: 0 4px; }
+.consejo { display: inline-block; font-weight: 500; }
 .pegatina-nueva { font-weight: 700; margin: 10px 0; }
 .emo.grande { font-size: 2.6rem; vertical-align: middle; }
 .vacio { color: var(--suave); text-align: center; }
@@ -524,7 +523,6 @@ body[data-pantalla="inicio"] main { max-width: none; padding: 0; display: flex; 
   .bloques { gap: 10px; }
   .bloque { min-height: 168px; padding: 18px 14px 14px; }
   .bloque .glifo { font-size: 2.2rem; }
-  .cab-bloque .glifo { font-size: 3.2rem; }
   .portada h1 { font-size: 2rem; }
   .mi-sesion { flex-wrap: wrap; }
   .mi-sesion .empezar { margin-left: 0; }
