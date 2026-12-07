@@ -1,5 +1,5 @@
 /* Service worker de Picoleo: funciona sin conexión y se actualiza solo */
-const CACHE = 'picoleo-c1';
+const CACHE = 'picoleo-c3';
 const ARCHIVOS = [
   './', 'index.html', 'manifest.json', 'css/estilos.css', 'img/logo.png', 'img/picoleo.png', 'img/picoleo-s.png',
   'iconos/icon-192.png', 'iconos/icon-512.png', 'iconos/icon-maskable-512.png',

@@ -8,14 +8,14 @@
   const U = DX.ui, L = DX.L;
 
   M.BLOQUES = [
-    { id: 'fono', icono: '<path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>', glifo: '<span>ca</span>sa', corto: 'Sonidos', nombre: 'Sonidos y sílabas', sub: 'Conciencia fonológica', emoji: '👂', color: '#E76F51' },
-    { id: 'visual', icono: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', glifo: 'b <span>d</span>', corto: 'Visual', nombre: 'Ojo de lince', sub: 'Discriminación visual', emoji: '🔎', color: '#2A9D8F' },
-    { id: 'silabas', icono: '<rect x="2.5" y="7" width="8.5" height="10" rx="2"/><rect x="13" y="7" width="8.5" height="10" rx="2"/>', glifo: '<span>pla</span>to', corto: 'Sílabas', nombre: 'Taller de sílabas', sub: 'Directas, inversas y trabadas', emoji: '🧩', color: '#8E6BBF' },
-    { id: 'lectura', icono: '<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>', glifo: '<span>sol</span>', corto: 'Palabras', nombre: 'Leer palabras', sub: 'Decodificación y léxico', emoji: '📖', color: '#3A86FF' },
-    { id: 'fluidez', icono: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M10 2h4M12 2v3"/>', glifo: '<span>1:00</span>', corto: 'Fluidez', nombre: 'Leer con soltura', sub: 'Fluidez lectora', emoji: '⏱️', color: '#E9A23B' },
-    { id: 'compren', icono: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/>', glifo: '¿<span>qué</span>?', corto: 'Comprensión', nombre: 'Entender lo que leo', sub: 'Comprensión', emoji: '💭', color: '#2E8B57' },
-    { id: 'orto', icono: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>', glifo: '<span>b</span>/v', corto: 'Escritura', nombre: 'Escribir bien', sub: 'Ortografía y escritura', emoji: '✏️', color: '#D1495B' },
-    { id: 'memoria', icono: '<rect x="4" y="3" width="11" height="15" rx="2"/><path d="M8 21h10a2 2 0 0 0 2-2V7"/>', glifo: 'a<span>b</span>c', corto: 'Memoria', nombre: 'Memoria y orden', sub: 'Memoria secuencial', emoji: '🧠', color: '#5C6BC0' }
+    { id: 'fono', icono: '<path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>', glifo: 'ca·sa', corto: 'Sonidos', nombre: 'Sonidos y sílabas', sub: 'Conciencia fonológica', emoji: '👂', color: '#E76F51' },
+    { id: 'visual', icono: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', glifo: 'b d', corto: 'Visual', nombre: 'Ojo de lince', sub: 'Discriminación visual', emoji: '🔎', color: '#2A9D8F' },
+    { id: 'silabas', icono: '<rect x="2.5" y="7" width="8.5" height="10" rx="2"/><rect x="13" y="7" width="8.5" height="10" rx="2"/>', glifo: 'pla', corto: 'Sílabas', nombre: 'Taller de sílabas', sub: 'Directas, inversas y trabadas', emoji: '🧩', color: '#8E6BBF' },
+    { id: 'lectura', icono: '<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>', glifo: 'sol', corto: 'Palabras', nombre: 'Leer palabras', sub: 'Decodificación y léxico', emoji: '📖', color: '#3A86FF' },
+    { id: 'fluidez', icono: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M10 2h4M12 2v3"/>', glifo: '1:00', corto: 'Fluidez', nombre: 'Leer con soltura', sub: 'Fluidez lectora', emoji: '⏱️', color: '#E9A23B' },
+    { id: 'compren', icono: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/>', glifo: '¿qué?', corto: 'Comprensión', nombre: 'Entender lo que leo', sub: 'Comprensión', emoji: '💭', color: '#2E8B57' },
+    { id: 'orto', icono: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>', glifo: 'b/v', corto: 'Escritura', nombre: 'Escribir bien', sub: 'Ortografía y escritura', emoji: '✏️', color: '#D1495B' },
+    { id: 'memoria', icono: '<rect x="4" y="3" width="11" height="15" rx="2"/><path d="M8 21h10a2 2 0 0 0 2-2V7"/>', glifo: 'abc', corto: 'Memoria', nombre: 'Memoria y orden', sub: 'Memoria secuencial', emoji: '🧠', color: '#5C6BC0' }
   ];
   M.bloque = id => M.BLOQUES.find(b => b.id === id);
   M.icono = b => `<svg class="ico-linea" viewBox="0 0 24 24" aria-hidden="true">${b.icono}</svg>`;
@@ -141,6 +141,7 @@
 
   function siguiente() {
     if (!ses || ses.terminado) return;
+    if (!document.body.contains(ses.cont) || !U.$('.juego-zona', ses.cont)) { ses.terminado = true; return; } // se salió de la actividad
     if (ses.i >= ses.total) return terminar();
     const it = generar();
     if (!it) { if (ses.i === 0) { ses.cont.querySelector('.juego-zona').innerHTML = '<p class="vacio">No hay suficientes palabras para este nivel. Prueba otro nivel.</p>'; return; } return terminar(); }
@@ -164,6 +165,7 @@
     if (correcto) {
       U.sonido('bien');
       const alPrimero = ses.intento === 0;
+      M.picoDice(it.trasAcierto ? '¡Eso es! ' + it.trasAcierto.replace(/,/g, ' ·') : L.uno(BIEN), true);
       if (alPrimero) { ses.aciertos++; if (it.palabra) DX.A.anotarAcierto(it.palabra); }
       marcar(alPrimero ? 'ok' : 'medio');
       ses.detalle.push({ ok: alPrimero, t: Date.now() - ses.tItem, p: it.palabra || '' });
@@ -175,9 +177,10 @@
     }
     ses.intento++;
     U.sonido('mal');
-    if (ses.intento === 1 && !opc.definitivo) { if (it.pista) U.aviso(it.pista); return 'reintentar'; }
+    if (ses.intento === 1 && !opc.definitivo) { if (it.pista) U.aviso(it.pista); else M.picoDice(L.uno(MAL), false); return 'reintentar'; }
     // segundo fallo: se muestra la solución y se sigue
     ses.fallos++;
+    M.picoDice(it.trasFallo ? 'Era: ' + it.trasFallo : 'No pasa nada, vamos a la siguiente.', false);
     if (it.palabra) DX.A.anotarError(it.palabra);
     marcar('mal');
     ses.detalle.push({ ok: false, t: Date.now() - ses.tItem, p: it.palabra || '' });
@@ -186,6 +189,16 @@
     return 'solucion';
   }
   M.responder = responder;
+  /* Picoleo comenta cada respuesta con un globo de texto */
+  const BIEN = ['¡Eso es!', '¡Muy bien!', '¡Genial!', '¡Bravo!', '¡Lo has conseguido!', '¡Fenomenal!'];
+  const MAL = ['¡Casi! Inténtalo otra vez.', 'Mira bien y prueba de nuevo.', 'Tú puedes, otra vez.'];
+  M.picoDice = function (texto, ok) {
+    let f = document.getElementById('pico-dice');
+    if (!f) { f = U.h('<div id="pico-dice" class="pico-dice" aria-hidden="true"><img src="img/picoleo-s.png" alt=""><div class="burbuja"></div></div>'); document.body.appendChild(f); }
+    f.lastChild.textContent = texto; f.classList.toggle('mal', ok === false);
+    f.classList.remove('ve'); void f.offsetWidth; f.classList.add('ve');
+    clearTimeout(M._tPico); M._tPico = setTimeout(() => f.classList.remove('ve'), 2300);
+  };
   function marcar(c) { const x = U.$(`.progreso i[data-k="${ses.i}"]`, ses.cont); if (x) x.className = c; }
 
   function terminar() {

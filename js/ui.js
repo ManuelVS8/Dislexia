@@ -23,6 +23,7 @@
   };
   U.atras = () => history.back();
   U.pintar = function (st) {
+    const pd = document.getElementById('pico-dice'); if (pd) pd.classList.remove('ve');
     const fn = pantallas[st.p] || pantallas.inicio;
     DX.voz && DX.voz.parar();
     U.salidaProtegida = null;

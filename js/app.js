@@ -44,40 +44,45 @@
     U.$$('[data-a="libre"]', raiz).forEach(b => b.onclick = () => { if (alElegir) alElegir(); elegirAlumno(null); });
   }
 
+  const sinMarcas = t => t.replace(/<[^>]+>/g, '');
+  function estrellasArea(n, total) { const k = n === 0 ? 0 : n >= total ? 3 : n / total > .5 ? 2 : 1; return '★'.repeat(k) + '☆'.repeat(3 - k); }
+  const HOLA = ['¿A qué jugamos hoy?', '¿Empezamos?', '¡Hoy vamos a leer genial!', 'Elige un juego y ¡a por él!'];
+
   U.pantalla('inicio', cont => {
     const p = A.activo();
     const hay = A.datos().perfiles.length > 0;
     const favs = p ? p.plan.favoritas.filter(id => M.porId[id]) : [];
+    const pico = '<img class="pico" src="img/picoleo.png" alt="Picoleo">';
     let cabeza;
     if (p) {
       const mes = new Date(); mes.setDate(1); mes.setHours(0, 0, 0, 0);
       const nMes = p.resultados.filter(r => r.fecha >= +mes).length;
-      const linea = [p.curso ? p.curso + '.º de Primaria' : '', nMes === 1 ? '1 actividad este mes' : nMes + ' actividades este mes'].filter(Boolean).join('. ') + '.';
-      cabeza = `<div class="pa-resumen"><div class="pa-quien"><div class="pa-nombre"><h1>${U.esc(p.nombre)}</h1><button class="btn pa-cambiar" data-a="cambiar">Cambiar</button></div><p>${U.esc(linea)}</p>
-          <div class="pa-acciones"><button class="enlace" data-a="ficha">Ficha del alumno</button><button class="enlace" data-a="album">Álbum, ★ ${p.estrellas}</button></div></div>
+      const linea = [p.curso ? p.curso + '.º de Primaria' : '', nMes === 1 ? '1 actividad este mes' : nMes + ' actividades este mes'].filter(Boolean).join(', ');
+      cabeza = `<div class="pa-top"><button class="pa-chip" data-a="cambiar"><span class="ini">${U.esc(iniciales(p.nombre))}</span>${U.esc(p.nombre)} ▾</button><button class="pa-estr" data-a="album"><b>★</b> ${p.estrellas}</button></div>
+        <div class="pa-hola">${pico}<div class="burbuja">¡Hola, ${U.esc(p.nombre.split(' ')[0])}! ${L.uno(HOLA)}</div></div>
         ${favs.length
-          ? `<div class="pa-sesion"><span><b>Sesión preparada</b><small>${favs.length === 1 ? '1 actividad' : favs.length + ' actividades'}, unos ${favs.length * 4} minutos</small></span><button class="btn mar" data-a="sesion">Empezar</button></div>`
-          : `<div class="pa-sesion"><span><b>Sin sesión preparada</b><small>Elige sus actividades en la ficha</small></span><button class="btn" data-a="preparar">Preparar</button></div>`}</div>
-        ${p.plan.letras && p.plan.letras.length ? `<div class="pa-foco">Insistir en: ${p.plan.letras.map(l => `<span class="chip">${U.esc(l)}</span>`).join('')}</div>` : ''}`;
+          ? `<div class="pa-sesion"><span><b>Sesión de hoy</b><small>${favs.length === 1 ? '1 juego preparado' : favs.length + ' juegos preparados'}</small></span><button class="btn mar" data-a="sesion">¡Vamos!</button></div>`
+          : `<div class="pa-sesion"><span><b>Sin sesión preparada</b><small>El especialista elige sus juegos en la ficha</small></span><button class="btn mar" data-a="preparar">Preparar</button></div>`}
+        <div class="pa-ficha"><span class="pa-datos">${U.esc(linea)}</span><button class="enlace" data-a="ficha">Ficha del alumno</button>${p.plan.letras && p.plan.letras.length ? `<span class="pa-foco">Insistir en ${p.plan.letras.map(l => `<span class="chip">${U.esc(l)}</span>`).join('')}</span>` : ''}</div>`;
     } else {
-      cabeza = `<div class="pa-resumen"><img class="vacio-pico" src="img/picoleo.png" alt=""><div class="pa-quien"><div class="pa-nombre"><h1>Práctica libre</h1>${hay ? '<button class="btn pa-cambiar" data-a="cambiar">Elegir alumno</button>' : ''}</div>
-          <p>${hay ? 'Los resultados no se guardan. Elige un alumno para registrar su progreso.' : 'Añade a tu alumnado para guardar su progreso, preparar sesiones y adaptar la lectura a cada niño.'}</p></div>
-        ${hay ? '' : '<div class="pa-sesion"><span><b>Primer alumno</b><small>Basta un nombre o un alias</small></span><button class="btn mar" data-a="nuevo">Añadir alumno</button></div>'}</div>`;
+      cabeza = `<div class="pa-hola">${pico}<div class="burbuja">${hay ? '¡Hola! Elige quién va a jugar, o prueba un juego sin guardar nada.' : '¡Hola! Añade a tu primer alumno para guardar su progreso. También puedes probar sin guardar.'}</div></div>
+        <div class="pa-sesion"><span><b>${hay ? 'Práctica libre' : 'Primer alumno'}</b><small>${hay ? 'No se guarda lo que se juegue' : 'Basta un nombre o un alias'}</small></span><button class="btn mar" data-a="${hay ? 'cambiar' : 'nuevo'}">${hay ? 'Elegir alumno' : 'Añadir alumno'}</button></div>`;
     }
     const areas = M.BLOQUES.map(b => {
       const acts = M.deBloque(b.id).filter(a => !a.oculta);
-      let pie = `<small>${U.esc(b.sub)}</small>`;
+      let pie = `<small>${acts.length} juegos</small>`, est = '';
       if (p) {
         const hechas = new Set(p.resultados.filter(r => r.bloque === b.id).map(r => r.act));
         const n = acts.filter(a => hechas.has(a.id)).length;
-        pie = `<small>${n} de ${acts.length} practicadas</small><span class="pa-barra" aria-hidden="true"><i style="width:${Math.round(100 * n / acts.length)}%"></i></span>`;
+        pie = `<small>${n} de ${acts.length} probados</small>`;
+        est = `<span class="mun-est" aria-hidden="true">${estrellasArea(n, acts.length)}</span>`;
       }
-      return `<button class="pa-area" data-b="${b.id}" style="--bc:${b.color}"><span class="pa-ico">${M.icono(b)}</span><b>${U.esc(b.nombre)}</b><span class="pa-n">${acts.length} actividades</span>${pie}</button>`;
+      return `<button class="mundo" data-b="${b.id}" style="--bc:${b.color}">${est}<span class="mun-g" aria-hidden="true">${sinMarcas(b.glifo)}</span><b>${U.esc(b.nombre)}</b>${pie}</button>`;
     }).join('');
     cont.innerHTML = `<div class="panel-inicio">
       <aside class="pa-lat" aria-label="Alumnado"><h2>Alumnado</h2>${listaAlumnos(p)}
         <div class="pa-lat-pie"><button class="enlace" data-a="guia">Guía para el profesorado</button></div></aside>
-      <div class="pa-main">${cabeza}<h2 class="pa-tit">Áreas de trabajo</h2><div class="pa-areas">${areas}</div>
+      <div class="pa-main">${cabeza}<div class="pa-areas">${areas}</div>
         <div class="pa-pie-movil"><button class="enlace" data-a="guia">Guía para el profesorado</button></div></div></div>`;
     enlazarBloques(cont);
     enlazarAlumnos(U.$('.pa-lat', cont));
@@ -88,7 +93,7 @@
     on('[data-a="ficha"]', () => puertaEspecialista(() => U.ir('perfil', { tab: 'plan' })));
     on('[data-a="album"]', () => U.ir('album'));
     on('[data-a="guia"]', () => U.ir('guia'));
-    on('[data-a="cambiar"]', () => U.modal({
+    on('.pa-main [data-a="cambiar"]', () => U.modal({
       titulo: 'Elegir alumno', html: `<div class="pa-modal">${listaAlumnos(p)}</div>`, botones: [{ txt: 'Cerrar', valor: null }],
       alAbrir: (f, cerrar) => enlazarAlumnos(f, () => cerrar(null))
     }));
@@ -104,7 +109,7 @@
     const verDesc = !!app.modoEsp;
     cont.innerHTML = `<div class="barra-tit"><button class="btn-icono" data-a="atras" aria-label="Volver">←</button><span style="flex:1"></span>
       <button class="btn ${verDesc ? 'primario' : ''}" data-a="info" aria-pressed="${verDesc}">${verDesc ? 'Ocultar explicaciones' : 'Ver explicaciones'}</button></div>
-      <div class="cab-bloque"><span class="pa-ico grande" style="--bc:${b.color}">${M.icono(b)}</span><div><h1>${U.esc(b.nombre)}</h1><p>${U.esc(b.sub)}</p></div></div>
+      <div class="cab-bloque" style="--bc:${b.color}"><span class="mun-g" aria-hidden="true">${sinMarcas(b.glifo)}</span><div><h1>${U.esc(b.nombre)}</h1><p>${U.esc(b.sub)}</p></div></div>
       <div class="actividades">${M.deBloque(b.id).filter(a => !a.oculta).map(a => `
         <button class="actividad ${a.especialista ? 'esp' : ''}" data-act="${a.id}">${U.emo(a.emoji)}<b>${U.esc(a.nombre)}</b>
         <span>${p && p.plan.favoritas.includes(a.id) ? '<span class="fav">En su sesión</span>' : ''}${a.pantalla ? '' : `<span class="nivel-ins">Nivel ${A.nivel(a.id)}</span>`}</span>
