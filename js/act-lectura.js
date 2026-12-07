@@ -117,7 +117,7 @@
     const caja = U.h(`<div class="silabico lect"></div>`);
     U.aplicarAjustes(caja, a);
     let k = 0;
-    const btn = U.h(`<button class="btn primario">Siguiente sílaba ▶</button>`);
+    const btn = U.h(`<button class="btn primario">Siguiente sílaba</button>`);
     const pinta = () => {
       caja.innerHTML = it.silabas.map((s, i) => `<span class="sil-paso ${i < k ? 'vista' : ''} ${i === k - 1 ? 'actual' : ''}">${i < k ? U.esc(s) : '·'}</span>`).join('');
     };

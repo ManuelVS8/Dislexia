@@ -18,7 +18,7 @@
   DX.elegirTexto = function (cont, titulo, alElegir) {
     const p = A.activo();
     const propios = A.misTextos();
-    const niveles = { 1: 'Nivel 1 · frases cortas', 2: 'Nivel 2', 3: 'Nivel 3', 4: 'Nivel 4 · textos largos' };
+    const niveles = { 1: 'Nivel 1: frases cortas', 2: 'Nivel 2', 3: 'Nivel 3', 4: 'Nivel 4: textos largos' };
     const nivelSug = p && p.curso ? Math.min(4, Math.max(1, Math.ceil(+p.curso / 1.5))) : null;
     cont.innerHTML = `<div class="pantalla-std">
       <div class="barra-tit"><button class="btn-icono" data-a="atras" aria-label="Volver">←</button><h1>${U.esc(titulo)}</h1></div>
@@ -32,7 +32,7 @@
       const g = U.h('<div class="tarjetas-texto"></div>');
       arr.forEach(t => {
         const intentos = p ? p.fluidez.filter(f => f.id === t.id).length : 0;
-        const b = U.h(`<button class="tarjeta-texto"><b>${U.esc(t.titulo)}</b><small>${L.contarPalabras(t.texto)} palabras${intentos ? ' · leído ' + intentos + (intentos === 1 ? ' vez' : ' veces') : ''}</small></button>`);
+        const b = U.h(`<button class="tarjeta-texto"><b>${U.esc(t.titulo)}</b><small>${L.contarPalabras(t.texto)} palabras${intentos ? ', leído ' + intentos + (intentos === 1 ? ' vez' : ' veces') : ''}</small></button>`);
         b.onclick = () => alElegir(t);
         g.appendChild(b);
       });
@@ -40,7 +40,7 @@
     };
     [1, 2, 3, 4].forEach(n => grupo(niveles[n], D.textos.filter(t => t.nivel === n)));
     grupo('Mis textos', propios);
-    if (!propios.length) lista.appendChild(U.h(`<p class="nota">Puedes añadir tus propios textos (del libro, de un tema…) en <b>Herramientas → Mis textos</b>.</p>`));
+    if (!propios.length) lista.appendChild(U.h(`<p class="nota">Puedes añadir tus propios textos (del libro, de un tema…) en <b>Zona del especialista, en Mis textos</b>.</p>`));
   };
 
   /* Texto con palabras clicables */
@@ -88,7 +88,7 @@
       <div class="crono-barra">
         <span class="crono" aria-live="off">0:00</span>
         <button class="btn" data-a="modelo">🔊 Escuchar modelo</button>
-        <button class="btn primario" data-a="empezar">▶ Empezar a leer</button>
+        <button class="btn primario" data-a="empezar">Empezar a leer</button>
       </div>
       <p class="nota ayuda-crono">El especialista toca las palabras mal leídas (se marcan en rojo). Una palabra corregida por el propio niño no cuenta como error.</p>
       <div class="zona-texto"></div>
@@ -182,7 +182,7 @@
         <span class="sep"></span>
         ${[1, 2, 3, 4].map(n => `<button class="chip ${n === nivel ? 'on' : ''}" data-n="${n}">Nivel ${n}</button>`).join('')}
       </div>
-      <div class="crono-barra"><span class="crono">1:00</span><button class="btn primario" data-a="empezar">▶ Empezar</button></div>
+      <div class="crono-barra"><span class="crono">1:00</span><button class="btn primario" data-a="empezar">Empezar</button></div>
       <p class="nota ayuda-crono">Toca las palabras mal leídas. Al terminar el minuto, toca la última palabra leída.</p>
       <div class="lista-palabras lect">${lista.map((w, i) => `<span class="pal" data-i="${i}">${U.esc(w)}</span>`).join('')}</div>
       <div class="resultado-crono"></div></div>`;
@@ -244,7 +244,7 @@
       <div class="barra-tit"><button class="btn-icono" data-a="atras" aria-label="Volver">←</button><h1>${U.esc(t.titulo)}</h1></div>
       <p class="nota">1) Escucha la frase mientras sigues las palabras. 2) Léela tú en voz alta.</p>
       <div class="eco-frase"></div><p class="eco-paso"></p>
-      <div class="fila-botones"><button class="btn" data-a="ant">◀ Anterior</button><button class="btn primario" data-a="oir">🔊 Escuchar</button><button class="btn" data-a="sig">Siguiente ▶</button></div></div>`;
+      <div class="fila-botones"><button class="btn" data-a="ant">Anterior</button><button class="btn primario" data-a="oir">🔊 Escuchar</button><button class="btn" data-a="sig">Siguiente</button></div></div>`;
     U.$('[data-a="atras"]', cont).onclick = () => U.atras();
     const caja = U.$('.eco-frase', cont);
     const pinta = () => {
@@ -253,7 +253,7 @@
       U.$('.eco-paso', cont).textContent = `Frase ${i + 1} de ${frases.length}`;
       setTimeout(oir, 300);
     };
-    const oir = () => { if (parar) parar(); parar = DX.leerConResaltado(caja.firstChild, frases[i], () => { parar = null; U.$('.eco-paso', cont).textContent = `Frase ${i + 1} de ${frases.length} · ¡Ahora léela tú!`; }); };
+    const oir = () => { if (parar) parar(); parar = DX.leerConResaltado(caja.firstChild, frases[i], () => { parar = null; U.$('.eco-paso', cont).textContent = `Frase ${i + 1} de ${frases.length}. ¡Ahora léela tú!`; }); };
     U.$('[data-a="oir"]', cont).onclick = oir;
     U.$('[data-a="sig"]', cont).onclick = () => { if (i < frases.length - 1) { i++; pinta(); } else { U.sonido('fin'); A.sumarEstrellas(2); U.aviso('¡Texto terminado!'); } };
     U.$('[data-a="ant"]', cont).onclick = () => { if (i > 0) { i--; pinta(); } };
@@ -277,7 +277,7 @@
       <div class="selector-fila"><label class="rango">Velocidad: <b class="ppm">${ppm}</b> palabras/min <input type="range" min="20" max="160" step="5" value="${ppm}"></label>
       <label class="check"><input type="checkbox" class="ocultar"> Ocultar lo ya leído</label></div>
       <div class="zona-texto"></div>
-      <div class="fila-botones"><button class="btn primario" data-a="go">▶ Empezar</button></div></div>`;
+      <div class="fila-botones"><button class="btn primario" data-a="go">Empezar</button></div></div>`;
     U.$('[data-a="atras"]', cont).onclick = () => U.atras();
     const txt = textoClicable(t.texto, a); U.$('.zona-texto', cont).appendChild(txt);
     const pals = U.$$('.pal', txt);
@@ -294,7 +294,7 @@
       tm = setTimeout(paso, (60000 / ppm) * (0.55 + largo / 9));
     };
     btn.onclick = () => {
-      if (tm) { clearTimeout(tm); tm = null; btn.textContent = '▶ Seguir'; return; }
+      if (tm) { clearTimeout(tm); tm = null; btn.textContent = 'Seguir'; return; }
       btn.textContent = '⏸ Pausa'; paso();
     };
   });

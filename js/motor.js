@@ -8,14 +8,14 @@
   const U = DX.ui, L = DX.L;
 
   M.BLOQUES = [
-    { id: 'fono', corto: 'Sonidos', nombre: 'Sonidos y sílabas', sub: 'Conciencia fonológica', emoji: '👂', color: '#E76F51' },
-    { id: 'visual', corto: 'Visual', nombre: 'Ojo de lince', sub: 'Discriminación visual', emoji: '🔎', color: '#2A9D8F' },
-    { id: 'silabas', corto: 'Sílabas', nombre: 'Taller de sílabas', sub: 'Directas, inversas y trabadas', emoji: '🧩', color: '#8E6BBF' },
-    { id: 'lectura', corto: 'Palabras', nombre: 'Leer palabras', sub: 'Decodificación y léxico', emoji: '📖', color: '#3A86FF' },
-    { id: 'fluidez', corto: 'Fluidez', nombre: 'Leer con soltura', sub: 'Fluidez lectora', emoji: '⏱️', color: '#E9A23B' },
-    { id: 'compren', corto: 'Comprensión', nombre: 'Entender lo que leo', sub: 'Comprensión', emoji: '💭', color: '#2E8B57' },
-    { id: 'orto', corto: 'Escritura', nombre: 'Escribir bien', sub: 'Ortografía y escritura', emoji: '✏️', color: '#D1495B' },
-    { id: 'memoria', corto: 'Memoria', nombre: 'Memoria y orden', sub: 'Memoria secuencial', emoji: '🧠', color: '#5C6BC0' }
+    { id: 'fono', glifo: '<span>ca</span>sa', corto: 'Sonidos', nombre: 'Sonidos y sílabas', sub: 'Conciencia fonológica', emoji: '👂', color: '#E76F51' },
+    { id: 'visual', glifo: 'b <span>d</span>', corto: 'Visual', nombre: 'Ojo de lince', sub: 'Discriminación visual', emoji: '🔎', color: '#2A9D8F' },
+    { id: 'silabas', glifo: '<span>pla</span>to', corto: 'Sílabas', nombre: 'Taller de sílabas', sub: 'Directas, inversas y trabadas', emoji: '🧩', color: '#8E6BBF' },
+    { id: 'lectura', glifo: '<span>sol</span>', corto: 'Palabras', nombre: 'Leer palabras', sub: 'Decodificación y léxico', emoji: '📖', color: '#3A86FF' },
+    { id: 'fluidez', glifo: '<span>1:00</span>', corto: 'Fluidez', nombre: 'Leer con soltura', sub: 'Fluidez lectora', emoji: '⏱️', color: '#E9A23B' },
+    { id: 'compren', glifo: '¿<span>qué</span>?', corto: 'Comprensión', nombre: 'Entender lo que leo', sub: 'Comprensión', emoji: '💭', color: '#2E8B57' },
+    { id: 'orto', glifo: '<span>b</span>/v', corto: 'Escritura', nombre: 'Escribir bien', sub: 'Ortografía y escritura', emoji: '✏️', color: '#D1495B' },
+    { id: 'memoria', glifo: 'a<span>b</span>c', corto: 'Memoria', nombre: 'Memoria y orden', sub: 'Memoria secuencial', emoji: '🧠', color: '#5C6BC0' }
   ];
   M.bloque = id => M.BLOQUES.find(b => b.id === id);
 
@@ -109,7 +109,7 @@
   function pintarMarco() {
     const b = M.bloque(ses.act.bloque);
     ses.cont.innerHTML = `
-      <div class="juego" style="--bc:${b.color}">
+      <div class="juego">
         <div class="juego-cab">
           <button class="btn-icono" data-acc="atras" aria-label="Volver">←</button>
           <div class="juego-tit">${U.emo(ses.act.emoji)} <span>${U.esc(ses.act.nombre)}</span> <small>Nivel ${ses.nivel}</small></div>
@@ -205,15 +205,15 @@
       <div class="final">
         <div class="final-estrellas">${[1, 2, 3].map(k => `<span class="estrella ${k <= estrellas ? 'on' : ''}">★</span>`).join('')}</div>
         <h2>${pct >= 90 ? '¡Extraordinario!' : pct >= 70 ? '¡Muy bien!' : '¡Buen trabajo!'}</h2>
-        <p class="final-datos">${ses.aciertos} de ${hechos} a la primera · ${Math.floor(seg / 60)} min ${seg % 60} s</p>
+        <p class="final-datos">${ses.aciertos} de ${hechos} a la primera, en ${Math.floor(seg / 60)} min ${seg % 60} s</p>
         ${nuevas.length ? `<div class="pegatina-nueva">Nueva pegatina ${nuevas.map(e => U.emo(e, 'grande')).join(' ')}</div>` : ''}
         ${consejo === 'subir' ? `<p class="consejo">Lo dominas. Puedes pasar al <b>nivel ${ses.nivel + 1}</b>.</p>` : ''}
         ${consejo === 'bajar' ? `<p class="consejo">Vamos a practicar un poco más en el <b>nivel ${ses.nivel - 1}</b>.</p>` : ''}
         <div class="final-botones">
-          ${consejo === 'subir' ? `<button class="btn primario" data-f="subir">Nivel ${ses.nivel + 1} →</button>` : ''}
+          ${consejo === 'subir' ? `<button class="btn primario" data-f="subir">Subir al nivel ${ses.nivel + 1}</button>` : ''}
           ${consejo === 'bajar' ? `<button class="btn primario" data-f="bajar">Nivel ${ses.nivel - 1}</button>` : ''}
           <button class="btn ${consejo ? '' : 'primario'}" data-f="otra">Otra vez</button>
-          ${ses.cola && ses.cola.length ? '<button class="btn primario" data-f="cola">Siguiente actividad →</button>' : '<button class="btn" data-f="volver">Elegir otra</button>'}
+          ${ses.cola && ses.cola.length ? '<button class="btn primario" data-f="cola">Siguiente actividad</button>' : '<button class="btn" data-f="volver">Elegir otra</button>'}
         </div>
       </div>`;
     const act = ses.act, niv = ses.nivel, cola = ses.cola;

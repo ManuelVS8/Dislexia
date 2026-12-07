@@ -128,6 +128,7 @@
   U.aplicarAjustes = function (el, a) {
     a = a || DX.A.ajustesLectura();
     const fuentes = {
+      lexend: "'Lexend', 'Atkinson Hyperlegible', Verdana, sans-serif",
       atkinson: "'Atkinson Hyperlegible', Verdana, Arial, sans-serif",
       verdana: 'Verdana, Tahoma, Arial, sans-serif',
       arial: 'Arial, Helvetica, sans-serif',
@@ -138,7 +139,7 @@
       azul: ['#E3F0FB', '#102A43'], amarillo: ['#FFF6BF', '#222222'], verde: ['#E6F4EA', '#14361F'], oscuro: ['#1E2430', '#F2EBDD']
     };
     const t = temas[a.tema] || temas.crema;
-    el.style.setProperty('--lf', fuentes[a.fuente] || fuentes.atkinson);
+    el.style.setProperty('--lf', fuentes[a.fuente] || fuentes.lexend);
     el.style.setProperty('--lt', a.tam);
     el.style.setProperty('--ll', a.letra + 'em');
     el.style.setProperty('--lp', a.palabra + 'em');

@@ -64,7 +64,7 @@
     cont.innerHTML = `<div class="pantalla-std">${barraTit('Alumnado')}
       <div class="fila-botones"><button class="btn primario" data-a="nuevo">➕ Nuevo perfil</button><button class="btn" data-a="exp">⬇️ Exportar todo</button><label class="btn">⬆️ Importar<input type="file" accept="application/json,.json" hidden></label></div>
       <div class="avatares">${ds.perfiles.map(p => `<div class="avatar-btn ${p.id === ds.activo ? 'activo' : ''}">
-        ${U.emo(p.avatar)}<b>${U.esc(p.nombre)}</b><small>${p.curso ? p.curso + '.º · ' : ''}${p.estrellas} ★</small>
+        ${U.emo(p.avatar)}<b>${U.esc(p.nombre)}</b><small>${p.curso ? p.curso + '.º, ' : ''}${p.estrellas} ★</small>
         <div class="fila-botones" style="justify-content:center;margin:6px 0 0">
           <button class="btn" data-act="${p.id}">${p.id === ds.activo ? '✔ Activo' : 'Elegir'}</button>
           <button class="btn-icono" data-ed="${p.id}" aria-label="Editar">✏️</button>
@@ -143,9 +143,9 @@
     const a = p.ajustes;
     const muestra = 'El pájaro dorado dobla el papel. Una brújula, un plátano y la bandera.';
     c.innerHTML = `<div class="panel">
-      <p class="nota">Estos ajustes se aplican a todos los textos que lee ${U.esc(p.nombre)} en la app. Se basan en estudios con lectores con dislexia (Rello y Baeza-Yates, 2017): letra grande y algo más de espacio entre letras ayudan; las fuentes «especiales» aportan poco si el tamaño y el espaciado ya son buenos. Lo mejor es probar con el niño y preguntarle.</p>
+      <p class="nota">Estos ajustes se aplican a todos los textos que lee ${U.esc(p.nombre)} en la app. Se basan en estudios con lectores con dislexia (Rello y Baeza-Yates, 2017): letra grande y algo más de espacio entre letras ayudan; las fuentes «especiales» aportan poco si el tamaño y el espaciado ya son buenos. Lexend se diseñó para facilitar la fluidez lectora; Atkinson Hyperlegible distingue muy bien las letras parecidas. Lo mejor es probar con el niño y preguntarle.</p>
       <label class="campo"><span>Tipo de letra</span><select data-k="fuente">
-        <option value="atkinson">Atkinson Hyperlegible (recomendada)</option><option value="verdana">Verdana</option><option value="arial">Arial</option><option value="escolar">Escolar ligada</option></select></label>
+        <option value="lexend">Lexend (recomendada)</option><option value="atkinson">Atkinson Hyperlegible</option><option value="verdana">Verdana</option><option value="arial">Arial</option><option value="escolar">Escolar ligada</option></select></label>
       <label class="rango">Tamaño <input type="range" data-k="tam" min="0.8" max="1.8" step="0.05"></label>
       <label class="rango">Espacio entre letras <input type="range" data-k="letra" min="0" max="0.25" step="0.01"></label>
       <label class="rango">Espacio entre palabras <input type="range" data-k="palabra" min="0" max="0.8" step="0.02"></label>
@@ -235,8 +235,8 @@
     const an = p.analisis.slice(-1)[0];
     const desde = p.resultados.length ? fecha(p.resultados[0].fecha) : fecha(p.creado);
     c.innerHTML = `<div class="fila-botones no-imprimir"><button class="btn primario" data-a="imp">🖨️ Imprimir o guardar en PDF</button></div>
-      <div class="hoja"><div class="hoja-cab"><img src="${LOGO}" alt=""><h2>Informe de seguimiento · Leo Siurot</h2><div class="datos">${new Date().toLocaleDateString('es-ES')}</div></div>
-        <p><b>Alumno/a:</b> ${U.esc(p.nombre)} ${p.curso ? ' · <b>Curso:</b> ' + p.curso + '.º de Primaria' : ''} · <b>Periodo:</b> desde ${desde}</p>
+      <div class="hoja"><div class="hoja-cab"><img src="${LOGO}" alt=""><h2>Informe de seguimiento</h2><div class="datos">${new Date().toLocaleDateString('es-ES')}</div></div>
+        <p><b>Alumno/a:</b> ${U.esc(p.nombre)} ${p.curso ? '. <b>Curso:</b> ' + p.curso + '.º de Primaria' : ''}. <b>Periodo:</b> desde ${desde}</p>
         <h3>Práctica realizada</h3>
         <table class="tabla"><thead><tr><th>Bloque</th><th>Actividades</th><th>Minutos</th><th>Aciertos (últ. 10)</th></tr></thead><tbody>
         ${res.map(r => `<tr><td>${U.esc(r.b.nombre)}</td><td>${r.n}</td><td>${r.min}</td><td>${r.pct == null ? '—' : r.pct + ' %'}</td></tr>`).join('')}</tbody></table>
@@ -264,7 +264,7 @@
           <button class="chip ${a.silabas ? 'on' : ''}" data-t="silabas">Sílabas en color</button>
           <button class="chip ${a.espejo ? 'on' : ''}" data-t="espejo">b d p q en color</button>
           <button class="chip" data-t="espacio">Más espacio</button>
-          <select data-t="fuente"><option value="atkinson">Atkinson</option><option value="verdana">Verdana</option><option value="arial">Arial</option><option value="escolar">Escolar ligada</option></select>
+          <select data-t="fuente"><option value="lexend">Lexend</option><option value="atkinson">Atkinson</option><option value="verdana">Verdana</option><option value="arial">Arial</option><option value="escolar">Escolar ligada</option></select>
         </div>
         <div class="fila-botones">
           <button class="btn primario" data-a="leer">🔊 Leer en voz alta</button>
@@ -440,21 +440,21 @@
     const ref = p && DX.REF_PPM[p.curso];
     cont.innerHTML = `<div class="pantalla-std">${barraTit('Indicios (orientativo)')}
       <div class="panel aviso-nota"><b>Importante:</b> estas herramientas ayudan a observar y documentar. No diagnostican. El diagnóstico de dislexia corresponde a la evaluación psicopedagógica del equipo de orientación. En Andalucía, cuando se detectan indicios, el tutor o tutora reúne al equipo docente con orientación, se aplican medidas generales y, si tras un periodo no inferior a tres meses no hay mejora, se solicita la evaluación psicopedagógica (Instrucciones de 8 de marzo de 2017).</div>
-      <div class="panel"><h2>1 · Cuestionario de señales de alerta</h2>
+      <div class="panel"><h2>1. Cuestionario de señales de alerta</h2>
         <div class="selector-fila"><button class="chip ${etapa === '1' ? 'on' : ''}" data-e="1">1.º y 2.º</button><button class="chip ${etapa === '2' ? 'on' : ''}" data-e="2">3.º a 6.º</button></div>
         <div class="cuestionario"></div>
         <div class="fila-botones"><button class="btn primario" data-a="valorar">Ver resultado</button></div><div class="res-cuest"></div></div>
-      <div class="panel"><h2>2 · Prueba rápida de lectura</h2>
+      <div class="panel"><h2>2. Prueba rápida de lectura</h2>
         <p class="nota">Tres medidas de un minuto y una tarea fonológica. Se guardan en el perfil ${p ? 'de <b>' + U.esc(p.nombre) + '</b>' : '(elige antes un perfil)'}.</p>
         <div class="herramientas">
           <button class="herr" data-ir="fluidez-lista" data-t="palabras">${U.emo('📋')}<span><b>Palabras en 1 minuto</b><small>${ultimos[0] ? ultimos[0].pcpm + ' PCPM (' + fecha(ultimos[0].fecha) + ')' : 'Sin hacer'}</small></span></button>
           <button class="herr" data-ir="fluidez-lista" data-t="pseudo">${U.emo('👽')}<span><b>Pseudopalabras en 1 minuto</b><small>${ultimos[1] ? ultimos[1].pcpm + ' por minuto (' + fecha(ultimos[1].fecha) + ')' : 'Sin hacer'}</small></span></button>
-          <button class="herr" data-ir="fluidez-texto">${U.emo('⏱️')}<span><b>Lectura de un texto</b><small>${ultimos[2] ? ultimos[2].pcpm + ' PCPM · ' + ultimos[2].prec + ' % precisión' : 'Sin hacer'}</small></span></button>
+          <button class="herr" data-ir="fluidez-texto">${U.emo('⏱️')}<span><b>Lectura de un texto</b><small>${ultimos[2] ? ultimos[2].pcpm + ' PCPM, ' + ultimos[2].prec + ' % precisión' : 'Sin hacer'}</small></span></button>
           <button class="herr" data-jugar="prueba-fono">${U.emo('👂')}<span><b>Conciencia fonológica (12 ítems)</b><small>${pf ? pf.ac + ' de ' + pf.tot + ' (' + fecha(pf.fecha) + ')' : 'Sin hacer'}</small></span></button>
         </div>
         ${ref && ultimos[2] ? `<p class="nota">Texto: ${ultimos[2].pcpm} palabras correctas por minuto. Referencia orientativa de ${p.curso}.º: ${ref}. ${ultimos[2].pcpm < ref * 0.7 ? '<b>Está claramente por debajo de la media de su curso; conviene seguir observando y comunicarlo.</b>' : 'No está claramente por debajo de la media.'}</p>` : ''}
         <p class="nota">Pista para interpretar: en español, la dificultad más característica de la dislexia es leer despacio y con esfuerzo; leer las pseudopalabras mucho peor que las palabras sugiere dificultad en la ruta fonológica.</p></div>
-      <div class="panel"><h2>3 · Análisis de errores</h2><p class="nota">Escucha leer al alumno y registra qué tipo de errores comete.</p><button class="btn" data-ir="analisis">📝 Abrir el registro de errores</button></div></div>`;
+      <div class="panel"><h2>3. Análisis de errores</h2><p class="nota">Escucha leer al alumno y registra qué tipo de errores comete.</p><button class="btn" data-ir="analisis">📝 Abrir el registro de errores</button></div></div>`;
     conAtras(cont);
     let et = etapa;
     const pintaCuest = () => {
@@ -640,7 +640,7 @@
     cont.innerHTML = `<div class="pantalla-std">${barraTit('Acerca de Leo Siurot')}
       <div class="panel" style="text-align:center"><img src="${LOGO}" alt="Logo del CEIP Manuel Siurot" style="width:110px"><h2>Leo Siurot</h2>
       <p>App para trabajar la lectura y la escritura con alumnado con dislexia y dificultades lectoras.</p>
-      <p><b>CEIP Manuel Siurot</b> · La Palma del Condado (Huelva)</p>
+      <p><b>CEIP Manuel Siurot</b>, La Palma del Condado (Huelva)</p>
       <p>Creado por <b>Manuel J. Ventura Sánchez</b>.</p></div>
       <div class="panel"><h2>Qué incluye</h2><p>${M.acts.filter(a => !a.oculta).length} tipos de actividad en 8 bloques que generan ejercicios nuevos cada vez a partir de un banco de ${D.lexico.length} palabras (${D.dibujos.length} con dibujo), ${D.frases.length} frases y ${D.textos.length} textos originales, más herramientas para el especialista.</p>
       <h2>Privacidad</h2><p>No hay cuentas ni servidores: los datos del alumnado se guardan solo en el dispositivo y se pueden exportar o borrar en cualquier momento. La voz del dispositivo funciona sin conexión; la voz de respaldo en línea solo envía el texto que se va a leer.</p>

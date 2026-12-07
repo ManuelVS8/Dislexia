@@ -10,7 +10,7 @@
   const A = {};
 
   const AJUSTES_LECTURA = {
-    fuente: 'atkinson', tam: 1, letra: 0.04, palabra: 0.16, linea: 1.7, tema: 'crema',
+    fuente: 'lexend', tam: 1, letra: 0.04, palabra: 0.16, linea: 1.7, tema: 'crema',
     silabas: false, espejo: false, mayus: false, velocidad: 0.9
   };
   A.AJUSTES_LECTURA = AJUSTES_LECTURA;

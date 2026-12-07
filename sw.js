@@ -1,11 +1,14 @@
 /* Service worker de Leo Siurot: funciona sin conexión y se actualiza solo */
-const CACHE = 'leo-siurot-c2';
+const CACHE = 'leo-siurot-c3';
 const ARCHIVOS = [
   './', 'index.html', 'manifest.json', 'css/estilos.css', 'img/logo.png',
   'iconos/icon-192.png', 'iconos/icon-512.png', 'iconos/icon-maskable-512.png',
   'js/lengua.js', 'js/datos-palabras.js', 'js/datos-frases.js', 'js/voz.js', 'js/almacen.js', 'js/ui.js', 'js/motor.js',
   'js/act-fono.js', 'js/act-visual.js', 'js/act-silabas.js', 'js/act-lectura.js', 'js/act-fluidez.js',
-  'js/act-compren.js', 'js/act-orto.js', 'js/act-memoria.js', 'js/herramientas.js', 'js/app.js'
+  'js/act-compren.js', 'js/act-orto.js', 'js/act-memoria.js', 'js/herramientas.js', 'js/app.js',
+  'fuentes/lexend-latin-400-normal.woff2', 'fuentes/lexend-latin-500-normal.woff2', 'fuentes/lexend-latin-700-normal.woff2',
+  'fuentes/lexend-latin-800-normal.woff2', 'fuentes/atkinson-hyperlegible-latin-400-normal.woff2',
+  'fuentes/atkinson-hyperlegible-latin-700-normal.woff2', 'fuentes/playwrite-es-latin-400-normal.woff2'
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));

@@ -11,7 +11,7 @@
     const p = A.activo();
     const ds = A.datos();
     if (!p) {
-      cont.innerHTML = `<div class="portada">${U.emo('🦁', 'leo')}<h1>¡Hola! Soy Leo</h1>
+      cont.innerHTML = `<div class="portada">${U.emo('🦁', 'leo')}<h1>¡Hola! Soy <span class="subrayar">Leo</span></h1>
         <p>Vamos a jugar con las letras, los sonidos y las palabras. ${ds.perfiles.length ? '¿Quién va a jugar hoy?' : ''}</p></div>
         <div class="avatares">${ds.perfiles.map(x => `<button class="avatar-btn" data-p="${x.id}">${U.emo(x.avatar)}<b>${U.esc(x.nombre)}</b><small>${x.estrellas} ★</small></button>`).join('')}
         <button class="avatar-btn" data-a="nuevo">${U.emo('➕')}<b>Nuevo perfil</b><small>para un alumno</small></button>
@@ -27,8 +27,8 @@
     const favs = p.plan.favoritas.filter(id => M.porId[id]);
     cont.innerHTML = `
       <div class="saludo">${U.emo(p.avatar)}<div><h1>¡Hola, ${U.esc(p.nombre)}!</h1><p>${L.uno(['¿Jugamos con las palabras?', '¡Hoy vas a leer genial!', 'Tu cerebro está listo para aprender.', 'Cada día lees un poquito mejor.'])}</p></div>
-        <button class="estrellas-total btn discreto" data-a="album"><b>★ ${p.estrellas}</b>Mi álbum</button></div>
-      ${favs.length ? `<button class="mi-sesion" data-a="sesion">${U.emo('🎒')}<span><b>Mi sesión de hoy</b>${favs.length} actividades preparadas para ti</span></button>` : ''}
+        <button class="estrellas-total btn discreto" data-a="album"><b>★ ${p.estrellas}</b><span>Mi álbum</span></button></div>
+      ${favs.length ? `<button class="mi-sesion" data-a="sesion">${U.emo('🎒')}<span><b>Mi sesión de hoy</b><span>${favs.length} actividades preparadas para ti</span></span><span class="empezar">Empezar</span></button>` : ''}
       <div class="bloques">${bloquesHTML()}</div>
       <div class="zona-esp"><button class="btn" data-a="cambiar">👥 Cambiar de alumno</button><button class="btn" data-a="esp">🧑‍🏫 Zona del especialista</button></div>`;
     enlazarBloques(cont);
@@ -46,7 +46,7 @@
   });
 
   function bloquesHTML() {
-    return M.BLOQUES.map(b => `<button class="bloque" style="--bc:${b.color}" data-b="${b.id}">${U.emo(b.emoji)}<b>${U.esc(b.nombre)}</b><small>${U.esc(b.sub)}</small><span class="n-acts">${M.deBloque(b.id).filter(a => !a.oculta).length} juegos</span></button>`).join('');
+    return M.BLOQUES.map(b => `<button class="bloque" data-b="${b.id}"><span class="glifo" aria-hidden="true">${b.glifo}</span><b>${U.esc(b.nombre)}</b><small>${U.esc(b.sub)}, ${M.deBloque(b.id).filter(a => !a.oculta).length} juegos</small></button>`).join('');
   }
   function enlazarBloques(cont) { U.$$('[data-b]', cont).forEach(b => b.onclick = () => U.ir('bloque', { id: b.dataset.b })); }
 
@@ -56,12 +56,12 @@
     if (!b) return U.ir('inicio', {}, true);
     const p = A.activo();
     const verDesc = !!app.modoEsp;
-    cont.innerHTML = `<div class="barra-tit" style="--bc:${b.color}"><button class="btn-icono" data-a="atras" aria-label="Volver">←</button><h1>${U.emo(b.emoji)} ${U.esc(b.nombre)}</h1>
-      <button class="btn-icono" data-a="info" aria-label="Ver explicaciones para el especialista" title="Explicaciones">ℹ️</button></div>
-      <p class="nota">${U.esc(b.sub)}</p>
+    cont.innerHTML = `<div class="barra-tit"><button class="btn-icono" data-a="atras" aria-label="Volver">←</button><span style="flex:1"></span>
+      <button class="btn ${verDesc ? 'primario' : ''}" data-a="info" aria-pressed="${verDesc}">${verDesc ? 'Ocultar explicaciones' : 'Ver explicaciones'}</button></div>
+      <div class="cab-bloque"><span class="glifo" aria-hidden="true">${b.glifo}</span><div><h1>${U.esc(b.nombre)}</h1><p>${U.esc(b.sub)}</p></div></div>
       <div class="actividades">${M.deBloque(b.id).filter(a => !a.oculta).map(a => `
-        <button class="actividad ${a.especialista ? 'esp' : ''}" style="--bc:${b.color}" data-act="${a.id}">${U.emo(a.emoji)}<b>${U.esc(a.nombre)}</b>
-        <span>${p && p.plan.favoritas.includes(a.id) ? '<span class="fav emo" title="En su sesión">⭐</span>' : ''}${a.pantalla ? '' : `<span class="nivel-ins">Nivel ${A.nivel(a.id)}</span>`}</span>
+        <button class="actividad ${a.especialista ? 'esp' : ''}" data-act="${a.id}">${U.emo(a.emoji)}<b>${U.esc(a.nombre)}</b>
+        <span>${p && p.plan.favoritas.includes(a.id) ? '<span class="fav">En su sesión</span>' : ''}${a.pantalla ? '' : `<span class="nivel-ins">Nivel ${A.nivel(a.id)}</span>`}</span>
         ${verDesc ? `<span class="desc">${U.esc(a.desc)}</span>` : (a.especialista ? '<span class="desc">Con el especialista</span>' : '')}</button>`).join('')}</div>`;
     U.$('[data-a="atras"]', cont).onclick = () => U.atras();
     U.$('[data-a="info"]', cont).onclick = () => { app.modoEsp = !app.modoEsp; U.ir('bloque', prm, true); };
@@ -83,15 +83,15 @@
     if (!a.niveles.includes(nivel)) nivel = a.niveles[0];
     const b = M.bloque(a.bloque);
     if (prm.directo) return M.iniciar(cont, a.id, nivel, { cola: prm.cola });
-    cont.innerHTML = `<div class="juego" style="--bc:${b.color}">
+    cont.innerHTML = `<div class="juego">
       <div class="juego-cab"><button class="btn-icono" data-a="atras" aria-label="Volver">←</button><div class="juego-tit">${U.emo(a.emoji)} <span>${U.esc(a.nombre)}</span></div></div>
       <div class="juego-zona" style="justify-content:center">
         <div class="est-emoji">${U.emo(a.emoji)}</div>
         <p class="enunciado">${U.esc(a.consigna || a.nombre)}</p>
         <div class="selector-fila" role="group" aria-label="Nivel">${[1, 2, 3, 4].map(n => `<button class="chip ${n === nivel ? 'on' : ''}" data-n="${n}" ${a.niveles.includes(n) ? '' : 'disabled'}>Nivel ${n}</button>`).join('')}</div>
-        <button class="btn primario" data-a="go" style="font-size:1.3rem;min-width:220px;min-height:64px">¡Empezar! ▶</button>
+        <button class="btn primario" data-a="go" style="font-size:1.3rem;min-width:220px;min-height:64px">Empezar</button>
         <details class="nota" style="max-width:640px"><summary>Para el especialista</summary><p>${U.esc(a.desc)}</p></details>
-        ${prm.cola && prm.cola.length ? `<p class="nota">Después: ${prm.cola.map(id => U.esc(M.porId[id].nombre)).join(' → ')}</p>` : ''}
+        ${prm.cola && prm.cola.length ? `<p class="nota">Después: ${prm.cola.map(id => U.esc(M.porId[id].nombre)).join(', ')}</p>` : ''}
       </div></div>`;
     U.$('[data-a="atras"]', cont).onclick = () => U.atras();
     U.$$('[data-n]', cont).forEach(x => x.onclick = () => { nivel = +x.dataset.n; U.$$('[data-n]', cont).forEach(y => y.classList.toggle('on', y === x)); });
