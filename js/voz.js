@@ -188,6 +188,13 @@
     }
   };
 
+  /* En móviles la voz solo arranca tras un toque: se lanza un enunciado mudo */
+  V.desbloquear = function () {
+    if (!ss || V._desbloqueada) return;
+    V._desbloqueada = true;
+    try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = 'es-ES'; ss.speak(u); } catch (e) { /* nada */ }
+  };
+
   V.descripcion = function () {
     if (V.modo === 'sistema' && V.voz) return 'Voz del dispositivo: ' + V.voz.name;
     if (V.modo === 'online') return 'Voz en línea de respaldo (necesita internet)';

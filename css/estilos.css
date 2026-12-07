@@ -38,7 +38,7 @@ h1:focus, h2:focus { outline: none; }
 /* ---------- Cabecera ---------- */
 .cabecera { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; padding: 10px 20px; background: var(--tinta); color: #fff; }
 .marca { display: flex; align-items: center; gap: 12px; background: none; border: 0; padding: 0; text-align: left; color: #fff; }
-.marca img { width: 40px; height: 40px; border-radius: 10px; background: #fff; padding: 2px; }
+.marca img { width: 44px; height: auto; display: block; flex: none; }
 .marca b { font-size: 1.2rem; font-weight: 800; display: block; letter-spacing: -.01em; white-space: nowrap; }
 .marca small { display: block; color: #AFC0DA; font-size: .78rem; }
 .cab-der { margin-left: auto; display: flex; gap: 8px; align-items: center; }
@@ -49,7 +49,27 @@ h1:focus, h2:focus { outline: none; }
 .btn-icono:hover { border-color: var(--tinta); }
 .cabecera .btn-icono { background: transparent; border-color: rgba(255, 255, 255, .25); color: #fff; }
 .cabecera .btn-icono:hover { border-color: #fff; }
+main:focus { outline: none; }
 main { width: 100%; max-width: 1080px; margin: 0 auto; padding: 28px 20px 64px; flex: 1; }
+
+/* ---------- Bienvenida ---------- */
+.splash { position: fixed; inset: 0; z-index: 100; background: var(--tinta); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 20px calc(16px + env(safe-area-inset-bottom)); overflow-y: auto; transition: opacity .35s ease, visibility .35s; }
+.splash.fuera { opacity: 0; visibility: hidden; }
+.splash-centro { margin: auto 0; display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 640px; width: 100%; }
+.splash-logo { width: 128px; height: auto; display: block; margin-bottom: 18px; }
+.splash-marca { margin: 0; font-size: clamp(2.6rem, 9vw, 4.4rem); font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+.splash-lema { margin: 8px 0 0; color: #AFC0DA; font-size: 1.05rem; }
+.splash-saludo { margin: 40px 0 0; font-size: clamp(1.5rem, 5.4vw, 2.3rem); font-weight: 700; line-height: 1.45; min-height: 2.9em; }
+.splash-saludo .p { padding: 0 .08em; border-radius: 6px; transition: background-color .18s, color .18s; }
+.splash-saludo .p.leyendo { background: var(--marcador); color: var(--tinta); }
+.splash-botones { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 34px; width: 100%; opacity: 0; transform: translateY(6px); transition: opacity .4s, transform .4s; }
+.splash-botones.listos { opacity: 1; transform: none; }
+.splash-empezar { background: var(--marcador); color: var(--tinta); border: 0; border-radius: 18px; min-height: 64px; width: min(320px, 100%); font-size: 1.35rem; font-weight: 800; }
+.splash-empezar:hover { background: #FFE27A; }
+.splash-instalar { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: transparent; color: #fff; border: 1.5px solid rgba(255, 255, 255, .35); border-radius: 18px; min-height: 54px; width: min(320px, 100%); font-weight: 700; }
+.splash-instalar:hover { border-color: #fff; }
+.splash-pie { margin: 28px 0 0; color: #8C9CB8; font-size: .82rem; text-align: center; line-height: 1.6; }
+body.con-splash { overflow: hidden; }
 
 /* ---------- Botones ---------- */
 .btn { border: 1.5px solid var(--linea-2); background: var(--hoja); border-radius: 14px; padding: 10px 18px; min-height: 48px; font-weight: 500; display: inline-flex; align-items: center; justify-content: center; gap: 8px; color: var(--tinta); }

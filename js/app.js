@@ -126,8 +126,9 @@
   app.alTerminar = () => U.refrescarCabecera();
 
   /* ---------- Instalación (diálogo nativo de Chrome) ---------- */
-  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); app.eventoInstalar = e; const b = U.$('#btn-instalar'); if (b) b.hidden = false; });
-  window.addEventListener('appinstalled', () => { app.eventoInstalar = null; const b = U.$('#btn-instalar'); if (b) b.hidden = true; U.aviso('¡App instalada!'); });
+  const verBotonesInstalar = v => ['#btn-instalar', '#splash-instalar'].forEach(s => { const b = U.$(s); if (b) b.hidden = !v; });
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); app.eventoInstalar = e; verBotonesInstalar(true); });
+  window.addEventListener('appinstalled', () => { app.eventoInstalar = null; verBotonesInstalar(false); U.aviso('¡App instalada!'); });
   app.instalar = function () {
     if (app.eventoInstalar) { app.eventoInstalar.prompt(); app.eventoInstalar.userChoice.finally(() => { app.eventoInstalar = null; }); return; }
     const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -135,6 +136,42 @@
     if (ios) return U.modal({ titulo: 'Instalar en iPhone o iPad', html: '<p>En Safari, pulsa el botón <b>Compartir</b> y después <b>«Añadir a pantalla de inicio»</b>.</p>' });
     U.modal({ titulo: 'Instalar', html: '<p>Chrome todavía no ha ofrecido la instalación. Recarga la página dentro de unos segundos o usa el menú de Chrome (⋮) → <b>Instalar Leo Siurot</b>.</p>' });
   };
+
+  /* ---------- Bienvenida ---------- */
+  const FRASES = ['¡Empecemos a trabajar!', '¿Leemos un ratito?', 'Hoy vamos a leer genial.', 'Paso a paso, palabra a palabra.', 'Tu cerebro está listo para leer.'];
+  function saludoHora() {
+    const h = new Date().getHours() + new Date().getMinutes() / 60;
+    return h >= 6 && h < 14 ? '¡Buenos días' : (h >= 14 && h < 20.5 ? '¡Buenas tardes' : '¡Buenas noches');
+  }
+  function bienvenida() {
+    const sp = U.$('#splash');
+    if (!sp) return;
+    document.body.classList.add('con-splash');
+    const p = A.activo();
+    const texto = saludoHora() + (p ? ', ' + p.nombre : '') + '! ' + L.uno(FRASES);
+    const caja = U.$('#splash-saludo');
+    caja.innerHTML = texto.split(' ').map(w => `<span class="p">${U.esc(w)}</span>`).join(' ');
+    const botones = U.$('.splash-botones', sp);
+    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pals = U.$$('.p', caja);
+    // el subrayador recorre el saludo palabra a palabra, como en «Sigue la luz»
+    let i = 0;
+    const paso = () => {
+      pals.forEach((x, k) => x.classList.toggle('leyendo', k === i));
+      if (i >= pals.length) { botones.classList.add('listos'); return; }
+      i++; app._tSplash = setTimeout(paso, i === 1 ? 650 : 300);
+    };
+    if (quieto) botones.classList.add('listos'); else app._tSplash = setTimeout(paso, 450);
+    U.$('#splash-instalar').onclick = app.instalar;
+    U.$('#splash-empezar').onclick = () => {
+      clearTimeout(app._tSplash);
+      DX.voz.iniciar(); DX.voz.desbloquear();
+      sp.classList.add('fuera');
+      document.body.classList.remove('con-splash');
+      app.splashCerrado = true;
+      setTimeout(() => { sp.remove(); const m = U.$('#principal'); if (m) m.focus({ preventScroll: true }); }, 400);
+    };
+  }
 
   /* ---------- Arranque ---------- */
   app.iniciar = function () {
@@ -150,10 +187,16 @@
     U.$('#btn-regla').onclick = () => DX.regla();
     const diag = new URLSearchParams(location.search).has('diag');
     history.replaceState({ p: 'inicio', params: {}, n: 0 }, '');
-    if (diag) U.ir('diag'); else U.pintar({ p: 'inicio', params: {} });
-    if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => { /* sin SW */ });
-    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    if (ios && !window.matchMedia('(display-mode: standalone)').matches) U.$('#btn-instalar').hidden = false;
+    if (diag) { U.ir('diag'); const sp = U.$('#splash'); if (sp) sp.remove(); }
+    else { U.pintar({ p: 'inicio', params: {} }); bienvenida(); }
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      const habia = !!navigator.serviceWorker.controller;
+      // si llega una versión nueva mientras se ve la bienvenida, se recarga para estrenarla
+      navigator.serviceWorker.addEventListener('controllerchange', () => { if (habia && !app.splashCerrado && !app._recargado) { app._recargado = true; location.reload(); } });
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => { /* sin SW */ });
+    }
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (ios && !window.matchMedia('(display-mode: standalone)').matches) verBotonesInstalar(true);
   };
   document.addEventListener('DOMContentLoaded', app.iniciar);
 })(window.DX);

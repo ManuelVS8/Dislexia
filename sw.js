@@ -1,5 +1,5 @@
 /* Service worker de Leo Siurot: funciona sin conexión y se actualiza solo */
-const CACHE = 'leo-siurot-c3';
+const CACHE = 'leo-siurot-c4';
 const ARCHIVOS = [
   './', 'index.html', 'manifest.json', 'css/estilos.css', 'img/logo.png',
   'iconos/icon-192.png', 'iconos/icon-512.png', 'iconos/icon-maskable-512.png',
@@ -31,7 +31,7 @@ self.addEventListener('fetch', e => {
   }
   if (url.origin !== location.origin) return;
   // Red primero (para recibir actualizaciones) y, sin conexión, la copia guardada
-  e.respondWith(fetch(req).then(r => {
+  e.respondWith(fetch(req, { cache: 'no-cache' }).then(r => {
     if (r && r.ok) { const copia = r.clone(); caches.open(CACHE).then(c => c.put(req, copia)); }
     return r;
   }).catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('index.html'))));
