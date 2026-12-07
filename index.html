@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Leo Siurot · Lectura y dislexia</title>
+  <meta name="description" content="App del CEIP Manuel Siurot para trabajar la lectura y la escritura con alumnado con dislexia: conciencia fonológica, sílabas, fluidez, comprensión, ortografía y herramientas para el especialista.">
+  <meta name="theme-color" content="#0E7C7B">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="iconos/icon-192.png">
+  <link rel="apple-touch-icon" href="iconos/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Leo Siurot">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Noto+Color+Emoji&family=Playwrite+ES:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <button class="marca" id="marca" aria-label="Ir al inicio">
+      <img src="img/logo.png" alt="Logo del CEIP Manuel Siurot" width="42" height="42">
+      <span><b>Leo Siurot</b><small>Leer y escribir paso a paso</small></span>
+    </button>
+    <div class="cab-der">
+      <button class="chip-perfil" id="chip-perfil" hidden aria-label="Mi álbum"></button>
+      <button class="btn-icono" id="btn-regla" aria-label="Regla de lectura" title="Regla de lectura">📏</button>
+      <button class="btn-icono" id="btn-instalar" aria-label="Instalar la app" title="Instalar la app" hidden>📲</button>
+      <button class="btn-icono" id="btn-ajustes" aria-label="Zona del especialista" title="Zona del especialista">⚙️</button>
+    </div>
+  </header>
+  <main id="principal" tabindex="-1"></main>
+  <footer class="pie">CEIP Manuel Siurot · La Palma del Condado · Hecho con la ayuda de la IA Claude</footer>
+  <div id="avisos" aria-live="polite"></div>
+  <noscript><p style="padding:20px">Esta aplicación necesita JavaScript.</p></noscript>
+
+  <script src="js/lengua.js"></script>
+  <script src="js/datos-palabras.js"></script>
+  <script src="js/datos-frases.js"></script>
+  <script src="js/voz.js"></script>
+  <script src="js/almacen.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/motor.js"></script>
+  <script src="js/act-fono.js"></script>
+  <script src="js/act-visual.js"></script>
+  <script src="js/act-silabas.js"></script>
+  <script src="js/act-lectura.js"></script>
+  <script src="js/act-fluidez.js"></script>
+  <script src="js/act-compren.js"></script>
+  <script src="js/act-orto.js"></script>
+  <script src="js/act-memoria.js"></script>
+  <script src="js/herramientas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "Leo Siurot · Lectura y dislexia",
+  "short_name": "Leo Siurot",
+  "description": "Juegos y herramientas para trabajar la lectura y la escritura con alumnado con dislexia. CEIP Manuel Siurot.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FBF7EF",
+  "theme_color": "#0E7C7B",
+  "categories": ["education", "kids"],
+  "icons": [
+    { "src": "iconos/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "iconos/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "iconos/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
