@@ -641,7 +641,7 @@
       <div class="panel" style="text-align:center"><img src="${LOGO}" alt="Logo del CEIP Manuel Siurot" style="width:110px"><h2>Leo Siurot</h2>
       <p>App para trabajar la lectura y la escritura con alumnado con dislexia y dificultades lectoras.</p>
       <p><b>CEIP Manuel Siurot</b> · La Palma del Condado (Huelva)</p>
-      <p>Idea, diseño pedagógico y coordinación: <b>Manuel J. Ventura Sánchez</b>.<br>Desarrollada con la ayuda de la inteligencia artificial <b>Claude</b> (Anthropic).</p></div>
+      <p>Creado por <b>Manuel J. Ventura Sánchez</b>.</p></div>
       <div class="panel"><h2>Qué incluye</h2><p>${M.acts.filter(a => !a.oculta).length} tipos de actividad en 8 bloques que generan ejercicios nuevos cada vez a partir de un banco de ${D.lexico.length} palabras (${D.dibujos.length} con dibujo), ${D.frases.length} frases y ${D.textos.length} textos originales, más herramientas para el especialista.</p>
       <h2>Privacidad</h2><p>No hay cuentas ni servidores: los datos del alumnado se guardan solo en el dispositivo y se pueden exportar o borrar en cualquier momento. La voz del dispositivo funciona sin conexión; la voz de respaldo en línea solo envía el texto que se va a leer.</p>
       <h2>Aviso</h2><p>Leo Siurot es un recurso educativo de apoyo. No diagnostica ni sustituye la evaluación psicopedagógica ni la intervención de los especialistas.</p></div></div>`;
@@ -676,5 +676,19 @@
     fila('Instalable', inst || !!DX.app.eventoInstalar || !!(await navigator.serviceWorker.getRegistration()), inst ? 'ya instalada' : (DX.app.eventoInstalar ? 'Chrome ofrece instalar: usa el botón 📲' : 'manifest y service worker listos; Chrome ofrecerá instalar tras unos segundos de uso'));
     fila('Actividades cargadas', M.acts.length > 50, M.acts.length + ' actividades');
     fila('Banco de palabras', D.lexico.length > 500, D.lexico.length + ' palabras');
+    const V = DX.voz;
+    const pv = U.h(`<div class="panel"><h2>Prueba de voces</h2>
+      <p class="nota">Pulsa cada botón: si oyes la frase, esa voz funciona en este dispositivo. Si una funciona y la que usa la app no, elígela en Ajustes de la app.</p>
+      <div class="fila-botones">${(V.disponibles || []).map((v, i) => `<button class="btn" data-v="${i}">🔊 ${U.esc(v.name)} (${U.esc(v.lang)})</button>`).join('') || '<span class="nota">Este dispositivo no tiene ninguna voz en español.</span>'}
+      <button class="btn" data-v="online">🌐 Voz en línea de respaldo</button></div>
+      <p class="nota">Voces totales del dispositivo: ${(V.voces || []).length}. Modo actual: ${U.esc(V.descripcion())}.</p></div>`);
+    U.$$('[data-v]', pv).forEach(b => b.onclick = async () => {
+      const antes = { voz: V.voz, modo: V.modo };
+      if (b.dataset.v === 'online') V.modo = 'online'; else { V.voz = V.disponibles[+b.dataset.v]; V.modo = 'sistema'; V.sistemaOk = false; }
+      const ok = await V.hablar('Hola, esta es la voz de Leo Siurot.');
+      b.textContent = (ok ? '✔ ' : '✖ ') + b.textContent.replace(/^[✔✖] /, '');
+      V.voz = antes.voz; V.modo = antes.modo;
+    });
+    cont.querySelector('.pantalla-std').appendChild(pv);
   });
 })(window.DX);

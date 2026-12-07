@@ -2,7 +2,7 @@
 
 Aplicación web instalable (PWA) del **CEIP Manuel Siurot** (La Palma del Condado, Huelva) para trabajar la lectura y la escritura con alumnado con dislexia y dificultades lectoras, de 1.º a 6.º de Primaria.
 
-Idea, diseño pedagógico y coordinación: **Manuel J. Ventura Sánchez**. Desarrollada con la ayuda de la inteligencia artificial **Claude** (Anthropic).
+Creado por **Manuel J. Ventura Sánchez**.
 
 ## Qué incluye
 
