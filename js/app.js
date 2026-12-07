@@ -6,48 +6,94 @@
   const U = DX.ui, A = DX.A, M = DX.motor, D = DX.D, L = DX.L;
   const app = DX.app = {};
 
-  /* ---------- Inicio ---------- */
+  /* ---------- Inicio: panel del especialista ---------- */
+  const DIA = 86400000;
+  function iniciales(n) {
+    const w = String(n || '?').trim().split(/\s+/).filter(Boolean);
+    return ((w.length > 1 ? w[0][0] + w[1][0] : (w[0] || '?').slice(0, 2)) || '?').toUpperCase();
+  }
+  function ultima(p) { const r = p.resultados; return r && r.length ? r[r.length - 1].fecha : 0; }
+  function hace(f) {
+    if (!f) return 'sin sesiones';
+    const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    const d = Math.floor((hoy - new Date(f).setHours(0, 0, 0, 0)) / DIA);
+    if (d <= 0) return 'hoy'; if (d === 1) return 'ayer'; if (d < 14) return 'hace ' + d + ' días';
+    const sem = Math.round(d / 7); return sem < 9 ? 'hace ' + sem + ' semanas' : 'hace meses';
+  }
+  const cursoTxt = p => p.curso ? p.curso + '.º' : '';
+  const ordenados = () => A.datos().perfiles.slice().sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+
+  function filaAlumno(x, activo) {
+    const det = [cursoTxt(x), hace(ultima(x))].filter(Boolean).join(', ');
+    return `<button class="pa-al ${activo ? 'on' : ''}" data-p="${x.id}"><span class="ini">${U.esc(iniciales(x.nombre))}</span><span><b>${U.esc(x.nombre)}</b><small>${U.esc(det)}</small></span></button>`;
+  }
+  function listaAlumnos(p) {
+    const ps = ordenados();
+    return `${ps.map(x => filaAlumno(x, p && x.id === p.id)).join('')}
+      <button class="pa-mas" data-a="nuevo"><span class="ini">+</span>Añadir alumno</button>
+      <button class="pa-libre ${p ? '' : 'on'}" data-a="libre">Práctica libre (no se guarda)</button>`;
+  }
+  function elegirAlumno(id) {
+    if (id) A.activar(id); else A.salirPerfil();
+    U.refrescarCabecera(); aplicarVoz(); U.ir('inicio', {}, true);
+  }
+  function nuevoAlumno() { puertaEspecialista(() => DX.crearPerfil().then(n => { if (n) elegirAlumno(n.id); })); }
+  function enlazarAlumnos(raiz, alElegir) {
+    U.$$('[data-p]', raiz).forEach(b => b.onclick = () => { if (alElegir) alElegir(); elegirAlumno(b.dataset.p); });
+    U.$$('[data-a="nuevo"]', raiz).forEach(b => b.onclick = () => { if (alElegir) alElegir(); nuevoAlumno(); });
+    U.$$('[data-a="libre"]', raiz).forEach(b => b.onclick = () => { if (alElegir) alElegir(); elegirAlumno(null); });
+  }
+
   U.pantalla('inicio', cont => {
     const p = A.activo();
-    const ds = A.datos();
-    if (!p) {
-      cont.innerHTML = `<div class="portada">${U.emo('🦁', 'leo')}<h1>¡Hola! Soy <span class="subrayar">Leo</span></h1>
-        <p>Vamos a jugar con las letras, los sonidos y las palabras. ${ds.perfiles.length ? '¿Quién va a jugar hoy?' : ''}</p></div>
-        <div class="avatares">${ds.perfiles.map(x => `<button class="avatar-btn" data-p="${x.id}">${U.emo(x.avatar)}<b>${U.esc(x.nombre)}</b><small>${x.estrellas} ★</small></button>`).join('')}
-        <button class="avatar-btn" data-a="nuevo">${U.emo('➕')}<b>Nuevo perfil</b><small>para un alumno</small></button>
-        <button class="avatar-btn" data-a="invitado">${U.emo('🎈')}<b>Jugar sin perfil</b><small>no se guarda</small></button></div>
-        <div class="zona-esp"><button class="btn" data-a="esp">🧑‍🏫 Zona del especialista</button><button class="btn" data-a="guia">📘 Guía para el profesorado</button></div>`;
-      U.$$('[data-p]', cont).forEach(b => b.onclick = () => { A.activar(b.dataset.p); U.refrescarCabecera(); aplicarVoz(); U.ir('inicio', {}, true); });
-      U.$('[data-a="nuevo"]', cont).onclick = () => puertaEspecialista(() => DX.crearPerfil().then(n => { if (n) { aplicarVoz(); U.ir('inicio', {}, true); } }));
-      U.$('[data-a="invitado"]', cont).onclick = () => { app.invitado = true; U.ir('bloques'); };
-      U.$('[data-a="esp"]', cont).onclick = () => puertaEspecialista(() => U.ir('especialista'));
-      U.$('[data-a="guia"]', cont).onclick = () => U.ir('guia');
-      return;
+    const hay = A.datos().perfiles.length > 0;
+    const favs = p ? p.plan.favoritas.filter(id => M.porId[id]) : [];
+    let cabeza;
+    if (p) {
+      const mes = new Date(); mes.setDate(1); mes.setHours(0, 0, 0, 0);
+      const nMes = p.resultados.filter(r => r.fecha >= +mes).length;
+      const linea = [p.curso ? p.curso + '.º de Primaria' : '', nMes === 1 ? '1 actividad este mes' : nMes + ' actividades este mes'].filter(Boolean).join('. ') + '.';
+      cabeza = `<div class="pa-resumen"><div class="pa-quien"><div class="pa-nombre"><h1>${U.esc(p.nombre)}</h1><button class="btn pa-cambiar" data-a="cambiar">Cambiar</button></div><p>${U.esc(linea)}</p>
+          <div class="pa-acciones"><button class="enlace" data-a="ficha">Ficha del alumno</button><button class="enlace" data-a="album">Álbum, ★ ${p.estrellas}</button></div></div>
+        ${favs.length
+          ? `<div class="pa-sesion"><span><b>Sesión preparada</b><small>${favs.length === 1 ? '1 actividad' : favs.length + ' actividades'}, unos ${favs.length * 4} minutos</small></span><button class="btn mar" data-a="sesion">Empezar</button></div>`
+          : `<div class="pa-sesion"><span><b>Sin sesión preparada</b><small>Elige sus actividades en la ficha</small></span><button class="btn" data-a="preparar">Preparar</button></div>`}</div>
+        ${p.plan.letras && p.plan.letras.length ? `<div class="pa-foco">Insistir en: ${p.plan.letras.map(l => `<span class="chip">${U.esc(l)}</span>`).join('')}</div>` : ''}`;
+    } else {
+      cabeza = `<div class="pa-resumen"><div class="pa-quien"><div class="pa-nombre"><h1>Práctica libre</h1>${hay ? '<button class="btn pa-cambiar" data-a="cambiar">Elegir alumno</button>' : ''}</div>
+          <p>${hay ? 'Los resultados no se guardan. Elige un alumno para registrar su progreso.' : 'Añade a tu alumnado para guardar su progreso, preparar sesiones y adaptar la lectura a cada niño.'}</p></div>
+        ${hay ? '' : '<div class="pa-sesion"><span><b>Primer alumno</b><small>Basta un nombre o un alias</small></span><button class="btn mar" data-a="nuevo">Añadir alumno</button></div>'}</div>`;
     }
-    const favs = p.plan.favoritas.filter(id => M.porId[id]);
-    cont.innerHTML = `
-      <div class="saludo">${U.emo(p.avatar)}<div><h1>¡Hola, ${U.esc(p.nombre)}!</h1><p>${L.uno(['¿Jugamos con las palabras?', '¡Hoy vas a leer genial!', 'Tu cerebro está listo para aprender.', 'Cada día lees un poquito mejor.'])}</p></div>
-        <button class="estrellas-total btn discreto" data-a="album"><b>★ ${p.estrellas}</b><span>Mi álbum</span></button></div>
-      ${favs.length ? `<button class="mi-sesion" data-a="sesion">${U.emo('🎒')}<span><b>Mi sesión de hoy</b><span>${favs.length} actividades preparadas para ti</span></span><span class="empezar">Empezar</span></button>` : ''}
-      <div class="bloques">${bloquesHTML()}</div>
-      <div class="zona-esp"><button class="btn" data-a="cambiar">👥 Cambiar de alumno</button><button class="btn" data-a="esp">🧑‍🏫 Zona del especialista</button></div>`;
+    const areas = M.BLOQUES.map(b => {
+      const acts = M.deBloque(b.id).filter(a => !a.oculta);
+      let pie = `<small>${U.esc(b.sub)}</small>`;
+      if (p) {
+        const hechas = new Set(p.resultados.filter(r => r.bloque === b.id).map(r => r.act));
+        const n = acts.filter(a => hechas.has(a.id)).length;
+        pie = `<small>${n} de ${acts.length} practicadas</small><span class="pa-barra" aria-hidden="true"><i style="width:${Math.round(100 * n / acts.length)}%"></i></span>`;
+      }
+      return `<button class="pa-area" data-b="${b.id}"><span class="pa-ico">${M.icono(b)}</span><b>${U.esc(b.nombre)}</b><span class="pa-n">${acts.length} actividades</span>${pie}</button>`;
+    }).join('');
+    cont.innerHTML = `<div class="panel-inicio">
+      <aside class="pa-lat" aria-label="Alumnado"><h2>Alumnado</h2>${listaAlumnos(p)}
+        <div class="pa-lat-pie"><button class="enlace" data-a="guia">Guía para el profesorado</button></div></aside>
+      <div class="pa-main">${cabeza}<h2 class="pa-tit">Áreas de trabajo</h2><div class="pa-areas">${areas}</div>
+        <div class="pa-pie-movil"><button class="enlace" data-a="guia">Guía para el profesorado</button></div></div></div>`;
     enlazarBloques(cont);
-    const s = U.$('[data-a="sesion"]', cont);
-    if (s) s.onclick = () => iniciarSesion(favs);
-    U.$('[data-a="album"]', cont).onclick = () => U.ir('album');
-    U.$('[data-a="cambiar"]', cont).onclick = () => puertaEspecialista(() => { A.salirPerfil(); U.refrescarCabecera(); U.ir('inicio', {}, true); });
-    U.$('[data-a="esp"]', cont).onclick = () => puertaEspecialista(() => U.ir('especialista'));
+    enlazarAlumnos(U.$('.pa-lat', cont));
+    const on = (sel, fn) => U.$$(sel, cont).forEach(b => b.onclick = fn);
+    on('.pa-main [data-a="nuevo"]', nuevoAlumno);
+    on('[data-a="sesion"]', () => iniciarSesion(favs));
+    on('[data-a="preparar"]', () => puertaEspecialista(() => U.ir('perfil', { tab: 'plan' })));
+    on('[data-a="ficha"]', () => puertaEspecialista(() => U.ir('perfil', { tab: 'plan' })));
+    on('[data-a="album"]', () => U.ir('album'));
+    on('[data-a="guia"]', () => U.ir('guia'));
+    on('[data-a="cambiar"]', () => U.modal({
+      titulo: 'Elegir alumno', html: `<div class="pa-modal">${listaAlumnos(p)}</div>`, botones: [{ txt: 'Cerrar', valor: null }],
+      alAbrir: (f, cerrar) => enlazarAlumnos(f, () => cerrar(null))
+    }));
   });
 
-  U.pantalla('bloques', cont => {
-    cont.innerHTML = `<div class="barra-tit"><button class="btn-icono" data-a="atras" aria-label="Volver">←</button><h1>¿A qué jugamos?</h1></div><div class="bloques">${bloquesHTML()}</div>`;
-    U.$('[data-a="atras"]', cont).onclick = () => U.atras();
-    enlazarBloques(cont);
-  });
-
-  function bloquesHTML() {
-    return M.BLOQUES.map(b => `<button class="bloque" data-b="${b.id}"><span class="glifo" aria-hidden="true">${b.glifo}</span><b>${U.esc(b.nombre)}</b><small>${U.esc(b.sub)}, ${M.deBloque(b.id).filter(a => !a.oculta).length} juegos</small></button>`).join('');
-  }
   function enlazarBloques(cont) { U.$$('[data-b]', cont).forEach(b => b.onclick = () => U.ir('bloque', { id: b.dataset.b })); }
 
   /* ---------- Lista de actividades de un bloque ---------- */
@@ -181,7 +227,7 @@
     DX.voz.iniciar().then(() => aplicarVoz());
     U.refrescarCabecera();
     U.$('#marca').onclick = () => U.ir('inicio');
-    U.$('#chip-perfil').onclick = () => A.activo() ? U.ir('album') : U.ir('inicio');
+    U.$('#chip-perfil').onclick = () => U.ir('inicio');
     U.$('#btn-ajustes').onclick = () => puertaEspecialista(() => U.ir('especialista'));
     U.$('#btn-instalar').onclick = app.instalar;
     U.$('#btn-regla').onclick = () => DX.regla();

@@ -106,7 +106,7 @@
     const p = A.activo();
     if (!p) return U.ir('perfiles', {}, true);
     const tab = prm.tab || 'plan';
-    cont.innerHTML = `<div class="pantalla-std">${barraTit(p.avatar + ' ' + p.nombre)}
+    cont.innerHTML = `<div class="pantalla-std">${barraTit(p.nombre)}
       <div class="pestanas">${[['plan', 'Plan'], ['lectura', 'Ajustes de lectura'], ['evolucion', 'Evolución'], ['informe', 'Informe']].map(([k, t]) => `<button class="pestana ${k === tab ? 'on' : ''}" data-tab="${k}">${t}</button>`).join('')}</div>
       <div class="contenido-tab"></div></div>`;
     conAtras(cont);

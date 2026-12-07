@@ -8,16 +8,17 @@
   const U = DX.ui, L = DX.L;
 
   M.BLOQUES = [
-    { id: 'fono', glifo: '<span>ca</span>sa', corto: 'Sonidos', nombre: 'Sonidos y sílabas', sub: 'Conciencia fonológica', emoji: '👂', color: '#E76F51' },
-    { id: 'visual', glifo: 'b <span>d</span>', corto: 'Visual', nombre: 'Ojo de lince', sub: 'Discriminación visual', emoji: '🔎', color: '#2A9D8F' },
-    { id: 'silabas', glifo: '<span>pla</span>to', corto: 'Sílabas', nombre: 'Taller de sílabas', sub: 'Directas, inversas y trabadas', emoji: '🧩', color: '#8E6BBF' },
-    { id: 'lectura', glifo: '<span>sol</span>', corto: 'Palabras', nombre: 'Leer palabras', sub: 'Decodificación y léxico', emoji: '📖', color: '#3A86FF' },
-    { id: 'fluidez', glifo: '<span>1:00</span>', corto: 'Fluidez', nombre: 'Leer con soltura', sub: 'Fluidez lectora', emoji: '⏱️', color: '#E9A23B' },
-    { id: 'compren', glifo: '¿<span>qué</span>?', corto: 'Comprensión', nombre: 'Entender lo que leo', sub: 'Comprensión', emoji: '💭', color: '#2E8B57' },
-    { id: 'orto', glifo: '<span>b</span>/v', corto: 'Escritura', nombre: 'Escribir bien', sub: 'Ortografía y escritura', emoji: '✏️', color: '#D1495B' },
-    { id: 'memoria', glifo: 'a<span>b</span>c', corto: 'Memoria', nombre: 'Memoria y orden', sub: 'Memoria secuencial', emoji: '🧠', color: '#5C6BC0' }
+    { id: 'fono', icono: '<path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>', glifo: '<span>ca</span>sa', corto: 'Sonidos', nombre: 'Sonidos y sílabas', sub: 'Conciencia fonológica', emoji: '👂', color: '#E76F51' },
+    { id: 'visual', icono: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', glifo: 'b <span>d</span>', corto: 'Visual', nombre: 'Ojo de lince', sub: 'Discriminación visual', emoji: '🔎', color: '#2A9D8F' },
+    { id: 'silabas', icono: '<rect x="2.5" y="7" width="8.5" height="10" rx="2"/><rect x="13" y="7" width="8.5" height="10" rx="2"/>', glifo: '<span>pla</span>to', corto: 'Sílabas', nombre: 'Taller de sílabas', sub: 'Directas, inversas y trabadas', emoji: '🧩', color: '#8E6BBF' },
+    { id: 'lectura', icono: '<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>', glifo: '<span>sol</span>', corto: 'Palabras', nombre: 'Leer palabras', sub: 'Decodificación y léxico', emoji: '📖', color: '#3A86FF' },
+    { id: 'fluidez', icono: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M10 2h4M12 2v3"/>', glifo: '<span>1:00</span>', corto: 'Fluidez', nombre: 'Leer con soltura', sub: 'Fluidez lectora', emoji: '⏱️', color: '#E9A23B' },
+    { id: 'compren', icono: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/>', glifo: '¿<span>qué</span>?', corto: 'Comprensión', nombre: 'Entender lo que leo', sub: 'Comprensión', emoji: '💭', color: '#2E8B57' },
+    { id: 'orto', icono: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>', glifo: '<span>b</span>/v', corto: 'Escritura', nombre: 'Escribir bien', sub: 'Ortografía y escritura', emoji: '✏️', color: '#D1495B' },
+    { id: 'memoria', icono: '<rect x="4" y="3" width="11" height="15" rx="2"/><path d="M8 21h10a2 2 0 0 0 2-2V7"/>', glifo: 'a<span>b</span>c', corto: 'Memoria', nombre: 'Memoria y orden', sub: 'Memoria secuencial', emoji: '🧠', color: '#5C6BC0' }
   ];
   M.bloque = id => M.BLOQUES.find(b => b.id === id);
+  M.icono = b => `<svg class="ico-linea" viewBox="0 0 24 24" aria-hidden="true">${b.icono}</svg>`;
 
   /* Registro: {id, bloque, nombre, emoji, desc, consigna, niveles, items, gen(nivel, ses)} */
   M.registrar = function (a) {

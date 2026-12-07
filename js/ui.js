@@ -188,7 +188,7 @@
     const p = DX.A.activo();
     const chip = $('#chip-perfil');
     if (!chip) return;
-    if (p) { chip.innerHTML = `${U.emo(p.avatar)}<span>${U.esc(p.nombre)}</span>`; chip.hidden = false; }
+    if (p) { const w = p.nombre.trim().split(/\s+/); const ini = (w.length > 1 ? w[0][0] + w[1][0] : w[0].slice(0, 2)).toUpperCase(); chip.innerHTML = `<span class="ini">${U.esc(ini)}</span><span>${U.esc(p.nombre)}</span>`; chip.hidden = false; }
     else chip.hidden = true;
   };
 

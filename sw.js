@@ -1,5 +1,5 @@
 /* Service worker de Leo Siurot: funciona sin conexión y se actualiza solo */
-const CACHE = 'leo-siurot-c4';
+const CACHE = 'leo-siurot-c5';
 const ARCHIVOS = [
   './', 'index.html', 'manifest.json', 'css/estilos.css', 'img/logo.png',
   'iconos/icon-192.png', 'iconos/icon-512.png', 'iconos/icon-maskable-512.png',
