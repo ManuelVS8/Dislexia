@@ -1,14 +1,14 @@
 {
-  "name": "Leo Siurot · Lectura y dislexia",
-  "short_name": "Leo Siurot",
+  "name": "Picoleo · Lectura y dislexia",
+  "short_name": "Picoleo",
   "description": "Juegos y herramientas para trabajar la lectura y la escritura con alumnado con dislexia. CEIP Manuel Siurot.",
   "lang": "es",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#EDF1F6",
-  "theme_color": "#172A4A",
+  "background_color": "#173E86",
+  "theme_color": "#173E86",
   "categories": ["education", "kids"],
   "icons": [
     { "src": "iconos/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },

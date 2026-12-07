@@ -132,7 +132,7 @@
   /* Copia de seguridad */
   A.exportar = function (soloPerfil) {
     const contenido = soloPerfil ? { tipo: 'perfil', perfil: A.perfil(soloPerfil) } : Object.assign({ tipo: 'completo' }, datos);
-    contenido.app = 'Leo Siurot'; contenido.exportado = new Date().toISOString();
+    contenido.app = 'Picoleo'; contenido.exportado = new Date().toISOString();
     const blob = new Blob([JSON.stringify(contenido, null, 1)], { type: 'application/json' });
     const a = document.createElement('a');
     const nombre = soloPerfil ? ('leo-siurot-' + (A.perfil(soloPerfil).nombre || 'perfil').replace(/[^A-Za-z0-9ÁÉÍÓÚáéíóúÑñ]+/g, '_')) : 'leo-siurot-copia';
@@ -148,7 +148,7 @@
       if (existe >= 0) datos.perfiles[existe] = d.perfil; else datos.perfiles.push(d.perfil);
       A.guardar(); return 'Perfil «' + d.perfil.nombre + '» importado.';
     }
-    if (!Array.isArray(d.perfiles)) throw new Error('El archivo no es una copia de Leo Siurot.');
+    if (!Array.isArray(d.perfiles)) throw new Error('El archivo no es una copia de Picoleo.');
     if (modo === 'reemplazar') {
       datos = Object.assign(base(), d); delete datos.tipo; delete datos.app; delete datos.exportado;
     } else {

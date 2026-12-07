@@ -573,7 +573,7 @@
       <li>Se informa a la familia de las medidas y de cómo puede colaborar.</li>
       <li>Si tras un periodo no inferior a tres meses las medidas no son suficientes, se solicita la evaluación psicopedagógica (antes, si la situación se agrava o hay informes externos).</li></ol>
       <p class="fuente">Instrucciones de 8 de marzo de 2017 de la Dirección General de Participación y Equidad (protocolo de detección, identificación del alumnado NEAE y organización de la respuesta educativa).</p>
-      <h2>Cómo usar Leo Siurot</h2>
+      <h2>Cómo usar Picoleo</h2>
       <ol><li>Crea un perfil (con alias) y ajusta con el niño cómo lee mejor: tamaño, espaciado, fondo.</li>
       <li>Haz la prueba rápida de <b>Indicios</b> para tener una línea base (palabras por minuto).</li>
       <li>Elige 3-5 actividades favoritas en su <b>Plan</b> y las letras que confunde.</li>
@@ -621,7 +621,7 @@
     const sel = U.$('#voz-sel', cont);
     if (sel) sel.onchange = () => { cfg.vozPreferida = sel.value; A.guardar(); V.configurar({ preferida: sel.value }); };
     U.$('#voz-online', cont).onchange = ev => { cfg.vozOnline = ev.target.checked; A.guardar(); V.configurar({ online: cfg.vozOnline }); U.$('.estado-voz', cont).innerHTML = '<b>' + U.esc(V.descripcion()) + '</b>'; };
-    U.$('[data-a="probar"]', cont).onclick = () => V.hablar('Hola, soy la voz de Leo Siurot. ¡Vamos a leer!');
+    U.$('[data-a="probar"]', cont).onclick = () => V.hablar('Hola, soy la voz de Picoleo. ¡Vamos a leer!');
     U.$('#sonidos', cont).onchange = ev => { cfg.sonidos = ev.target.checked; A.guardar(); };
     U.$('#felicitar', cont).onchange = ev => { cfg.felicitar = ev.target.checked; A.guardar(); };
     U.$('#items', cont).onchange = ev => { cfg.items = +ev.target.value; A.guardar(); };
@@ -637,14 +637,14 @@
 
   /* =================== Acerca de =================== */
   U.pantalla('acerca', cont => {
-    cont.innerHTML = `<div class="pantalla-std">${barraTit('Acerca de Leo Siurot')}
-      <div class="panel" style="text-align:center"><img src="${LOGO}" alt="Logo del CEIP Manuel Siurot" style="width:110px"><h2>Leo Siurot</h2>
+    cont.innerHTML = `<div class="pantalla-std">${barraTit('Acerca de Picoleo')}
+      <div class="panel" style="text-align:center"><img src="${LOGO}" alt="Logo del CEIP Manuel Siurot" style="width:110px"><h2>Picoleo</h2>
       <p>App para trabajar la lectura y la escritura con alumnado con dislexia y dificultades lectoras.</p>
       <p><b>CEIP Manuel Siurot</b>, La Palma del Condado (Huelva)</p>
       <p>Creado por <b>Manuel J. Ventura Sánchez</b>.</p></div>
       <div class="panel"><h2>Qué incluye</h2><p>${M.acts.filter(a => !a.oculta).length} tipos de actividad en 8 bloques que generan ejercicios nuevos cada vez a partir de un banco de ${D.lexico.length} palabras (${D.dibujos.length} con dibujo), ${D.frases.length} frases y ${D.textos.length} textos originales, más herramientas para el especialista.</p>
       <h2>Privacidad</h2><p>No hay cuentas ni servidores: los datos del alumnado se guardan solo en el dispositivo y se pueden exportar o borrar en cualquier momento. La voz del dispositivo funciona sin conexión; la voz de respaldo en línea solo envía el texto que se va a leer.</p>
-      <h2>Aviso</h2><p>Leo Siurot es un recurso educativo de apoyo. No diagnostica ni sustituye la evaluación psicopedagógica ni la intervención de los especialistas.</p></div></div>`;
+      <h2>Aviso</h2><p>Picoleo es un recurso educativo de apoyo. No diagnostica ni sustituye la evaluación psicopedagógica ni la intervención de los especialistas.</p></div></div>`;
     conAtras(cont);
   });
 
@@ -685,7 +685,7 @@
     U.$$('[data-v]', pv).forEach(b => b.onclick = async () => {
       const antes = { voz: V.voz, modo: V.modo };
       if (b.dataset.v === 'online') V.modo = 'online'; else { V.voz = V.disponibles[+b.dataset.v]; V.modo = 'sistema'; V.sistemaOk = false; }
-      const ok = await V.hablar('Hola, esta es la voz de Leo Siurot.');
+      const ok = await V.hablar('Hola, esta es la voz de Picoleo.');
       b.textContent = (ok ? '✔ ' : '✖ ') + b.textContent.replace(/^[✔✖] /, '');
       V.voz = antes.voz; V.modo = antes.modo;
     });

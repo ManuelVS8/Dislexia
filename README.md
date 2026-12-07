@@ -1,4 +1,4 @@
-# Leo Siurot · Lectura y dislexia
+# Picoleo · Lectura y dislexia
 
 Aplicación web instalable (PWA) del **CEIP Manuel Siurot** (La Palma del Condado, Huelva) para trabajar la lectura y la escritura con alumnado con dislexia y dificultades lectoras, de 1.º a 6.º de Primaria.
 

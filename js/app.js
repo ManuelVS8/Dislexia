@@ -60,7 +60,7 @@
           : `<div class="pa-sesion"><span><b>Sin sesión preparada</b><small>Elige sus actividades en la ficha</small></span><button class="btn" data-a="preparar">Preparar</button></div>`}</div>
         ${p.plan.letras && p.plan.letras.length ? `<div class="pa-foco">Insistir en: ${p.plan.letras.map(l => `<span class="chip">${U.esc(l)}</span>`).join('')}</div>` : ''}`;
     } else {
-      cabeza = `<div class="pa-resumen"><div class="pa-quien"><div class="pa-nombre"><h1>Práctica libre</h1>${hay ? '<button class="btn pa-cambiar" data-a="cambiar">Elegir alumno</button>' : ''}</div>
+      cabeza = `<div class="pa-resumen"><img class="vacio-pico" src="img/picoleo.png" alt=""><div class="pa-quien"><div class="pa-nombre"><h1>Práctica libre</h1>${hay ? '<button class="btn pa-cambiar" data-a="cambiar">Elegir alumno</button>' : ''}</div>
           <p>${hay ? 'Los resultados no se guardan. Elige un alumno para registrar su progreso.' : 'Añade a tu alumnado para guardar su progreso, preparar sesiones y adaptar la lectura a cada niño.'}</p></div>
         ${hay ? '' : '<div class="pa-sesion"><span><b>Primer alumno</b><small>Basta un nombre o un alias</small></span><button class="btn mar" data-a="nuevo">Añadir alumno</button></div>'}</div>`;
     }
@@ -72,7 +72,7 @@
         const n = acts.filter(a => hechas.has(a.id)).length;
         pie = `<small>${n} de ${acts.length} practicadas</small><span class="pa-barra" aria-hidden="true"><i style="width:${Math.round(100 * n / acts.length)}%"></i></span>`;
       }
-      return `<button class="pa-area" data-b="${b.id}"><span class="pa-ico">${M.icono(b)}</span><b>${U.esc(b.nombre)}</b><span class="pa-n">${acts.length} actividades</span>${pie}</button>`;
+      return `<button class="pa-area" data-b="${b.id}" style="--bc:${b.color}"><span class="pa-ico">${M.icono(b)}</span><b>${U.esc(b.nombre)}</b><span class="pa-n">${acts.length} actividades</span>${pie}</button>`;
     }).join('');
     cont.innerHTML = `<div class="panel-inicio">
       <aside class="pa-lat" aria-label="Alumnado"><h2>Alumnado</h2>${listaAlumnos(p)}
@@ -104,7 +104,7 @@
     const verDesc = !!app.modoEsp;
     cont.innerHTML = `<div class="barra-tit"><button class="btn-icono" data-a="atras" aria-label="Volver">←</button><span style="flex:1"></span>
       <button class="btn ${verDesc ? 'primario' : ''}" data-a="info" aria-pressed="${verDesc}">${verDesc ? 'Ocultar explicaciones' : 'Ver explicaciones'}</button></div>
-      <div class="cab-bloque"><span class="pa-ico grande">${M.icono(b)}</span><div><h1>${U.esc(b.nombre)}</h1><p>${U.esc(b.sub)}</p></div></div>
+      <div class="cab-bloque"><span class="pa-ico grande" style="--bc:${b.color}">${M.icono(b)}</span><div><h1>${U.esc(b.nombre)}</h1><p>${U.esc(b.sub)}</p></div></div>
       <div class="actividades">${M.deBloque(b.id).filter(a => !a.oculta).map(a => `
         <button class="actividad ${a.especialista ? 'esp' : ''}" data-act="${a.id}">${U.emo(a.emoji)}<b>${U.esc(a.nombre)}</b>
         <span>${p && p.plan.favoritas.includes(a.id) ? '<span class="fav">En su sesión</span>' : ''}${a.pantalla ? '' : `<span class="nivel-ins">Nivel ${A.nivel(a.id)}</span>`}</span>
@@ -180,7 +180,7 @@
     const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     if (window.matchMedia('(display-mode: standalone)').matches) return U.aviso('La app ya está instalada.');
     if (ios) return U.modal({ titulo: 'Instalar en iPhone o iPad', html: '<p>En Safari, pulsa el botón <b>Compartir</b> y después <b>«Añadir a pantalla de inicio»</b>.</p>' });
-    U.modal({ titulo: 'Instalar', html: '<p>Chrome todavía no ha ofrecido la instalación. Recarga la página dentro de unos segundos o usa el menú de Chrome (⋮) → <b>Instalar Leo Siurot</b>.</p>' });
+    U.modal({ titulo: 'Instalar', html: '<p>Chrome todavía no ha ofrecido la instalación. Recarga la página dentro de unos segundos o usa el menú de Chrome (⋮) → <b>Instalar Picoleo</b>.</p>' });
   };
 
   /* ---------- Bienvenida ---------- */

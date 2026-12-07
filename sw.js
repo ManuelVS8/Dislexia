@@ -1,7 +1,7 @@
-/* Service worker de Leo Siurot: funciona sin conexión y se actualiza solo */
-const CACHE = 'leo-siurot-c6';
+/* Service worker de Picoleo: funciona sin conexión y se actualiza solo */
+const CACHE = 'picoleo-c1';
 const ARCHIVOS = [
-  './', 'index.html', 'manifest.json', 'css/estilos.css', 'img/logo.png',
+  './', 'index.html', 'manifest.json', 'css/estilos.css', 'img/logo.png', 'img/picoleo.png', 'img/picoleo-s.png',
   'iconos/icon-192.png', 'iconos/icon-512.png', 'iconos/icon-maskable-512.png',
   'js/lengua.js', 'js/datos-palabras.js', 'js/datos-frases.js', 'js/voz.js', 'js/almacen.js', 'js/ui.js', 'js/motor.js',
   'js/act-fono.js', 'js/act-visual.js', 'js/act-silabas.js', 'js/act-lectura.js', 'js/act-fluidez.js',

@@ -204,6 +204,7 @@
     const zona = U.$('.juego-zona', ses.cont);
     zona.innerHTML = `
       <div class="final">
+        <img class="final-pico" src="img/picoleo.png" alt="">
         <div class="final-estrellas">${[1, 2, 3].map(k => `<span class="estrella ${k <= estrellas ? 'on' : ''}">★</span>`).join('')}</div>
         <h2>${pct >= 90 ? '¡Extraordinario!' : pct >= 70 ? '¡Muy bien!' : '¡Buen trabajo!'}</h2>
         <p class="final-datos">${ses.aciertos} de ${hechos} a la primera, en ${Math.floor(seg / 60)} min ${seg % 60} s</p>
